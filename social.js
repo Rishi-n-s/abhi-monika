@@ -46,7 +46,7 @@
 
   function joinNames(arr) {
     if (arr.length <= 1) return arr[0] || '';
-    return arr.slice(0, -1).join(', ') + ' & ' + arr[arr.length - 1];
+    return arr.slice(0, -1).join(', ') + ' અને ' + arr[arr.length - 1];
   }
 
   // Ceremonies grouped by the day they fall on, chronological.
@@ -258,13 +258,13 @@
       // another app is not what a guest expects from an icon, so it says so
       // first.
       openModal(
-        '<h3 class="ry-modal__title" id="ryModalTitle">Follow the Couple</h3>' + DIVIDER +
-        '<p class="ry-modal__text">Would you like to open the couple’s Instagram page?</p>' +
+        '<h3 class="ry-modal__title" id="ryModalTitle">અમારી સાથે જોડાઓ</h3>' + DIVIDER +
+        '<p class="ry-modal__text">શું આપ અમારું ઇન્સ્ટાગ્રામ પેજ જોવા માંગો છો?</p>' +
         '<div class="ry-modal__actions">' +
         '<a class="ry-modal__btn ry-modal__btn--primary" href="' +
         esc(instagramUrl() || 'https://www.instagram.com/') +
-        '" target="_blank" rel="noopener">Open Instagram</a>' +
-        '<button class="ry-modal__btn" type="button" data-ry-close>Not now</button>' +
+        '" target="_blank" rel="noopener">ઇન્સ્ટાગ્રામ ખોલો</a>' +
+        '<button class="ry-modal__btn" type="button" data-ry-close>અત્યારે નહીં</button>' +
         '</div>'
       );
     });
@@ -286,10 +286,10 @@
       }).join('');
 
       openModal(
-        '<h3 class="ry-modal__title" id="ryModalTitle">Ceremony Locations</h3>' + DIVIDER +
+        '<h3 class="ry-modal__title" id="ryModalTitle">પ્રસંગોના સ્થળ</h3>' + DIVIDER +
         (items
           ? '<div class="ry-loc-list">' + items + '</div>'
-          : emptyRow('No venues have been added yet.'))
+          : emptyRow('હજુ સુધી કોઈ સ્થળ ઉમેરવામાં આવ્યા નથી.'))
       );
     });
   }
@@ -315,13 +315,13 @@
     }).join('');
 
     openModal(
-      '<h3 class="ry-modal__title" id="ryModalTitle">Add to Calendar</h3>' + DIVIDER +
+      '<h3 class="ry-modal__title" id="ryModalTitle">કેલેન્ડરમાં ઉમેરો</h3>' + DIVIDER +
       (items
         ? '<div class="ry-loc-list">' + items + '</div>' +
         '<div class="ry-modal__actions">' +
         '<button class="ry-modal__btn ry-modal__btn--primary" type="button" data-ry-cal-all>' +
-        'Add all dates</button></div>'
-        : emptyRow('No dated ceremonies to add yet.'))
+        'બધી તારીખો ઉમેરો</button></div>'
+        : emptyRow('હજુ સુધી કોઈ તારીખ ઉમેરવામાં આવી નથી.'))
     );
   }
 
@@ -331,16 +331,16 @@
 
     openModal(
       '<h3 class="ry-modal__title" id="ryModalTitle">' + esc(day.dateLabel) + '</h3>' + DIVIDER +
-      '<p class="ry-modal__text">Which calendar would you like to add this to?</p>' +
+      '<p class="ry-modal__text">આપ કયા કેલેન્ડરમાં આ તારીખ ઉમેરવા માંગો છો?</p>' +
       '<div class="ry-modal__actions">' +
       '<a class="ry-modal__btn ry-modal__btn--primary" href="' + esc(googleCalendarUrl(day)) +
-      '" target="_blank" rel="noopener">Google Calendar</a>' +
+      '" target="_blank" rel="noopener">ગૂગલ કેલેન્ડર</a>' +
       '<a class="ry-modal__btn" href="' + esc(outlookCalendarUrl(day)) +
-      '" target="_blank" rel="noopener">Outlook</a>' +
-      '<button class="ry-modal__btn" type="button" data-ry-cal-ics="' + i + '">Apple Calendar &amp; others</button>' +
+      '" target="_blank" rel="noopener">આઉટલુક</a>' +
+      '<button class="ry-modal__btn" type="button" data-ry-cal-ics="' + i + '">એપલ કેલેન્ડર અને અન્ય</button>' +
       '</div>' +
       '<p class="ry-modal__text"><button class="ry-modal__link" type="button" data-ry-cal-back>' +
-      '&larr; Back to dates</button></p>'
+      '&larr; પાછા જાઓ</button></p>'
     );
   }
 

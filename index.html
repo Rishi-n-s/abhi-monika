@@ -1,21 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="gu">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Abhay &amp; Monika - Royal Wedding Invitation</title>
+    <title>મોનિકા &amp; અભય - શુભ વિવાહ નિમંત્રણ</title>
 
     <!-- Fraunces (cover greeting) and Cormorant Garamond (couple names) are
          self-hosted - see _platform/vendor/fonts/fonts.css for why. -->
     <link rel="stylesheet" href="_platform/vendor/fonts/fonts.css">
 
-    <!-- The invocation's Devanagari face - the same Tiro Devanagari Sanskrit
-         papercut and rose-invitation use, since Fraunces carries no Devanagari. -->
+    <!-- The invocation's Devanagari face and Gujarati display/serif faces. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@400;500;600;700;800&family=Rasa:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Tiro+Devanagari+Sanskrit&display=swap">
 
     <!-- crossorigin because the symbol is painted as a CSS mask, and masks are
          fetched in CORS mode - without it the preload would not be reused. -->
@@ -56,7 +54,7 @@
          the two rectangular star-patterned flaps behind them. In portrait the
          doors stand side by side and the card leaves upward; in landscape the
          doors are stacked and the card leaves to the right. -->
-    <div class="royale-gate" id="ryGate" role="button" tabindex="0" aria-label="Open the invitation">
+    <div class="royale-gate" id="ryGate" role="button" tabindex="0" aria-label="આમંત્રણ ખોલો">
         <!-- "start" and "end" rather than top/bottom and left/right: the gate
              turns on its side in landscape (see styles.css), so the first
              flap is the top one in portrait and the left one in landscape,
@@ -101,8 +99,8 @@
                  same way papercut paints its opening symbol. -->
             <span class="royale-card__symbol" aria-hidden="true"></span>
             <p class="royale-card__mantra" id="ryInvocation" lang="gu">॥ શ્રી ગણેશાય નમઃ ॥</p>
-            <p class="royale-card__guest" id="ryGuestGreeting">Mr. Solanki and Family</p>
-            <p class="royale-card__note" id="ryIntroNote">
+            <p class="royale-card__guest" id="ryGuestGreeting" lang="gu">શ્રી સોલંકી પરિવાર</p>
+            <p class="royale-card__note" id="ryIntroNote" lang="gu">
                 આપને આ શુભ વિવાહ પ્રસંગે સ્નેહ સહ આમંત્રણ છે…
             </p>
 
@@ -141,13 +139,13 @@
                         </linearGradient>
                     </defs>
                 </svg>
-                <span class="ry-plaque__label">Tap to open</span>
+                <span class="ry-plaque__label">આમંત્રણ ખોલો</span>
             </span>
         </div>
     </div>
     <!-- The beach scene. In normal flow, so it is what the page scrolls through
          once the gate is gone. -->
-    <section class="royale-hero" aria-label="The couple">
+    <section class="royale-hero" aria-label="વર અને વધુ">
         <div class="royale-hero__frame">
             <!-- On a phone: the palace garden at dusk, moving. Muted and playsinline
                  so browsers allow it to play without a tap; no autoplay, because
@@ -173,9 +171,9 @@
             <!-- tabindex=-1 so app.js can hand focus here after the gate opens,
                  rather than leaving a keyboard user on a removed element. -->
             <h1 class="royale-couple" id="ryCouple" tabindex="-1">
-                <span class="royale-couple__name" id="ryBrideName">Monika</span>
+                <span class="royale-couple__name" id="ryBrideName" lang="gu">મોનિકા</span>
                 <span class="royale-couple__amp">&amp;</span>
-                <span class="royale-couple__name" id="ryGroomName"> Abhay</span>
+                <span class="royale-couple__name" id="ryGroomName" lang="gu">અભય</span>
             </h1>
         </div>
 
@@ -187,7 +185,7 @@
     <!-- The families, each on a scroll that unrolls as it comes into view
          (app.js / styles.css "scroll cards"). Same content, ids pattern and
          order as papercut's family cards. -->
-    <section class="royale-scrolls royale-families" aria-label="The families">
+    <section class="royale-scrolls royale-families" aria-label="પરિવાર પરિચય">
         <article class="royale-scroll" id="ryGroomCard" data-card="groomFamily">
             <!-- Behind the sheet and centred on the card: what shows while the
                  scroll is still closed, and covered as it unrolls over it. -->
@@ -197,20 +195,20 @@
                  "scroll cards" in styles.css). -->
             <div class="royale-scroll__window">
                 <div class="royale-scroll__sheet">
-                    <h2 class="royale-scroll__name" id="ryGroomCardName">ચી. Abhay Solanki</h2>
+                    <h2 class="royale-scroll__name" id="ryGroomCardName" lang="gu">ચી. અભય સોલંકી</h2>
 
                     <p class="royale-scroll__block">
-                        <span class="royale-scroll__rel" id="ryGroomRelLabel">Son of</span>
-                        <span class="royale-scroll__elder" id="ryGroomParentA">Shri Kantilalbhai Devji Solanki</span>
-                        <span class="royale-scroll__amp">&amp;</span>
-                        <span class="royale-scroll__elder" id="ryGroomParentB">Smt. Kusumben Kantibhai Solanki</span>
+                        <span class="royale-scroll__rel" id="ryGroomRelLabel">સુપુત્ર</span>
+                        <span class="royale-scroll__elder" id="ryGroomParentA">શ્રી કાંતિલાલભાઈ દેવજી સોલંકી</span>
+                        <span class="royale-scroll__amp">અને</span>
+                        <span class="royale-scroll__elder" id="ryGroomParentB">શ્રીમતી કુસુમબેન કાંતિભાઈ સોલંકી</span>
                     </p>
 
                     <p class="royale-scroll__block">
-                        <span class="royale-scroll__rel" id="ryGroomGrandLabel">Grandson of</span>
-                        <span class="royale-scroll__elder" id="ryGroomGrandA">Late Shri Devji Solanki</span>
-                        <span class="royale-scroll__amp">&amp;</span>
-                        <span class="royale-scroll__elder" id="ryGroomGrandB">Late Smt. Ratanben Devjibhai Solanki</span>
+                        <span class="royale-scroll__rel" id="ryGroomGrandLabel">પૌત્ર</span>
+                        <span class="royale-scroll__elder" id="ryGroomGrandA">સ્વ. શ્રી દેવજી સોલંકી</span>
+                        <span class="royale-scroll__amp">અને</span>
+                        <span class="royale-scroll__elder" id="ryGroomGrandB">સ્વ. શ્રીમતી રતનબેન દેવજીભાઈ સોલંકી</span>
                     </p>
 
                     <img class="royale-scroll__divider" src="media/divider.webp" alt="" aria-hidden="true" loading="lazy"
@@ -245,20 +243,20 @@
                  "scroll cards" in styles.css). -->
             <div class="royale-scroll__window">
                 <div class="royale-scroll__sheet">
-                    <h2 class="royale-scroll__name" id="ryBrideCardName"> ચી. Monika Vaja</h2>
+                    <h2 class="royale-scroll__name" id="ryBrideCardName" lang="gu">ચી. મોનિકા વાજા</h2>
 
                     <p class="royale-scroll__block">
-                        <span class="royale-scroll__rel" id="ryBrideRelLabel">Daughter of</span>
-                        <span class="royale-scroll__elder" id="ryBrideParentA">Shri Natubhai Vaja</span>
-                        <span class="royale-scroll__amp">&amp;</span>
-                        <span class="royale-scroll__elder" id="ryBrideParentB">Smt. Rita Vaja</span>
+                        <span class="royale-scroll__rel" id="ryBrideRelLabel">સુપુત્રી</span>
+                        <span class="royale-scroll__elder" id="ryBrideParentA">શ્રી નટુભાઈ વાજા</span>
+                        <span class="royale-scroll__amp">અને</span>
+                        <span class="royale-scroll__elder" id="ryBrideParentB">શ્રીમતી રીટા વાજા</span>
                     </p>
 
                     <p class="royale-scroll__block">
-                        <span class="royale-scroll__rel" id="ryBrideGrandLabel">Granddaughter of</span>
-                        <span class="royale-scroll__elder" id="ryBrideGrandA">Late Shri Hari Prasad Verma</span>
-                        <span class="royale-scroll__amp">&amp;</span>
-                        <span class="royale-scroll__elder" id="ryBrideGrandB">Late Smt. Shanti Devi Verma</span>
+                        <span class="royale-scroll__rel" id="ryBrideGrandLabel">પૌત્રી</span>
+                        <span class="royale-scroll__elder" id="ryBrideGrandA">સ્વ. શ્રી હરિપ્રસાદ વર્મા</span>
+                        <span class="royale-scroll__amp">અને</span>
+                        <span class="royale-scroll__elder" id="ryBrideGrandB">સ્વ. શ્રીમતી શાંતિદેવી વર્મા</span>
                     </p>
 
                     <img class="royale-scroll__divider" src="media/divider.webp" alt="" aria-hidden="true" loading="lazy"
@@ -296,26 +294,26 @@
     <!-- The date: three plaques that spin like reels when pressed, settling
          one at a time on the day, month and year (date-reveal.js). data-date
          is the wedding date as YYYY-MM-DD. -->
-    <section class="royale-date" id="ryDateReveal" data-date="2027-02-02" aria-label="The date">
+    <section class="royale-date" id="ryDateReveal" data-date="2027-02-02" aria-label="શુભ વિવાહ તારીખ">
         <div class="royale-date__stage">
             <img class="royale-date__crown" src="media/lotus_bunch.png" alt="" aria-hidden="true" loading="lazy"
                 decoding="async">
 
-            <div class="royale-date__plaques" role="group" aria-label="Wedding date">
+            <div class="royale-date__plaques" role="group" aria-label="શુભ તારીખ">
                 <div class="royale-date__plaque" data-dial="day">
-                    <span class="royale-date__cap">Date</span>
+                    <span class="royale-date__cap">તારીખ</span>
                     <div class="royale-date__window">
                         <div class="royale-date__strip" data-strip></div>
                     </div>
                 </div>
                 <div class="royale-date__plaque" data-dial="month">
-                    <span class="royale-date__cap">Month</span>
+                    <span class="royale-date__cap">મહિનો</span>
                     <div class="royale-date__window">
                         <div class="royale-date__strip" data-strip></div>
                     </div>
                 </div>
                 <div class="royale-date__plaque" data-dial="year">
-                    <span class="royale-date__cap">Year</span>
+                    <span class="royale-date__cap">વર્ષ</span>
                     <div class="royale-date__window">
                         <div class="royale-date__strip" data-strip></div>
                     </div>
@@ -338,9 +336,9 @@
                                 stroke="url(#ryCueEdge)" stroke-width="4" stroke-linejoin="round" />
                         </g>
                     </svg>
-                    <span class="ry-plaque__label">Reveal the Date</span>
+                    <span class="ry-plaque__label">શુભ તારીખ જુઓ</span>
                 </button>
-                <p class="royale-date__after" id="ryRevealAfter" hidden>Save the Date</p>
+                <p class="royale-date__after" id="ryRevealAfter" hidden>તારીખ સાચવો</p>
             </div>
 
             <p class="royale-date__said" id="ryRevealSaid" aria-live="polite"></p>
@@ -362,7 +360,7 @@
          cords and twist a little, showing the frame's depth (gallery.js).
          Same items, captions and cord lengths as rose's, spaced evenly. The cord
          length is --hang on each frame, which gallery.js also reads. -->
-    <section class="royale-gallery" aria-label="Our story in pictures">
+    <section class="royale-gallery" aria-label="અમારી કહાની તસવીરોમાં">
         <!-- The lotus ornament laid across the join with the date section
              above, the full width of the screen, in place of a torn band. -->
         <img class="royale-gallery__divider" src="media/divider3.png" alt="" aria-hidden="true" loading="lazy"
@@ -387,9 +385,9 @@
                         <div class="gframe__face">
                             <div class="gframe__lip">
                                 <figure class="gframe__mat">
-                                    <div class="gframe__photo"><span class="gframe__placeholder">Your photo here</span>
+                                    <div class="gframe__photo"><span class="gframe__placeholder">તમારો ફોટો અહીં</span>
                                     </div>
-                                    <figcaption class="gframe__caption">#howitstarted</figcaption>
+                                    <figcaption class="gframe__caption">#પ્રથમ_મુલાકાત</figcaption>
                                 </figure>
                             </div>
                         </div>
@@ -411,9 +409,9 @@
                         <div class="gframe__face">
                             <div class="gframe__lip">
                                 <figure class="gframe__mat">
-                                    <div class="gframe__photo"><span class="gframe__placeholder">Your photo here</span>
+                                    <div class="gframe__photo"><span class="gframe__placeholder">તમારો ફોટો અહીં</span>
                                     </div>
-                                    <figcaption class="gframe__caption">#adventures</figcaption>
+                                    <figcaption class="gframe__caption">#મધુર_સફર</figcaption>
                                 </figure>
                             </div>
                         </div>
@@ -435,7 +433,7 @@
                         <div class="gframe__face">
                             <div class="gframe__lip">
                                 <div class="gframe__mat gframe__story">
-                                    <p>Some stories begin with grand gestures. Ours started with a simple conversation.
+                                    <p>કેટલીક વાર્તાઓની શરૂઆત ભવ્ય હોય છે, અમારી શરૂઆત એક મીઠી વાતચીતથી થઈ હતી.
                                     </p>
                                 </div>
                             </div>
@@ -458,9 +456,9 @@
                         <div class="gframe__face">
                             <div class="gframe__lip">
                                 <figure class="gframe__mat">
-                                    <div class="gframe__photo"><span class="gframe__placeholder">Your photo here</span>
+                                    <div class="gframe__photo"><span class="gframe__placeholder">તમારો ફોટો અહીં</span>
                                     </div>
-                                    <figcaption class="gframe__caption">#thelittlethings</figcaption>
+                                    <figcaption class="gframe__caption">#નાની_નાની_ખુશીઓ</figcaption>
                                 </figure>
                             </div>
                         </div>
@@ -482,9 +480,9 @@
                         <div class="gframe__face">
                             <div class="gframe__lip">
                                 <figure class="gframe__mat">
-                                    <div class="gframe__photo"><span class="gframe__placeholder">Your photo here</span>
+                                    <div class="gframe__photo"><span class="gframe__placeholder">તમારો ફોટો અહીં</span>
                                     </div>
-                                    <figcaption class="gframe__caption">#everyday</figcaption>
+                                    <figcaption class="gframe__caption">#દરેક_પળ_સાથે</figcaption>
                                 </figure>
                             </div>
                         </div>
@@ -506,8 +504,7 @@
                         <div class="gframe__face">
                             <div class="gframe__lip">
                                 <div class="gframe__mat gframe__story">
-                                    <p>Friendship grew into something more, and we realized life's best moments were the
-                                        ones we shared together.</p>
+                                    <p>મિત્રતા પ્રેમમાં બદલાઈ ગઈ, અને સમજાયું કે જીવનની સૌથી સુંદર પળો એ જ છે જે આપણે સાથે વિતાવીએ છીએ.</p>
                                 </div>
                             </div>
                         </div>
@@ -529,9 +526,9 @@
                         <div class="gframe__face">
                             <div class="gframe__lip">
                                 <figure class="gframe__mat">
-                                    <div class="gframe__photo"><span class="gframe__placeholder">Your photo here</span>
+                                    <div class="gframe__photo"><span class="gframe__placeholder">તમારો ફોટો અહીં</span>
                                     </div>
-                                    <figcaption class="gframe__caption">#foreverbegins</figcaption>
+                                    <figcaption class="gframe__caption">#નવી_શરૂઆત</figcaption>
                                 </figure>
                             </div>
                         </div>
@@ -553,9 +550,9 @@
                         <div class="gframe__face">
                             <div class="gframe__lip">
                                 <figure class="gframe__mat">
-                                    <div class="gframe__photo"><span class="gframe__placeholder">Your photo here</span>
+                                    <div class="gframe__photo"><span class="gframe__placeholder">તમારો ફોટો અહીં</span>
                                     </div>
-                                    <figcaption class="gframe__caption">#usforever</figcaption>
+                                    <figcaption class="gframe__caption">#સદાય_સાથે</figcaption>
                                 </figure>
                             </div>
                         </div>
@@ -588,8 +585,8 @@
     </svg>
 
     <!-- Ceremonies: a swipeable 3D stack of cards -->
-    <section class="scene scene--ceremonies" aria-label="Ceremonies">
-        <h2 class="ceremonies__title">Ceremonies</h2>
+    <section class="scene scene--ceremonies" aria-label="શુભ પ્રસંગો">
+        <h2 class="ceremonies__title" lang="gu">શુભ પ્રસંગો</h2>
 
         <div class="deck-wrap">
             <!-- Splash behind the deck; follows whichever card is in front -->
@@ -599,10 +596,10 @@
                 <!-- Card: Ring Ceremony -->
                 <article class="cere-card" data-splash="media/sangeet_splash.webp">
                     <div class="cere-card__body">
-                        <h3 class="cere-card__name">Ring Ceremony</h3>
+                        <h3 class="cere-card__name">સગાઈ સમારોહ</h3>
                         <img class="cere-card__divider" src="media/divider.webp" alt="" aria-hidden="true">
-                        <p class="cere-card__date">Sun, 31 Jan 2027</p>
-                        <p class="cere-card__time">7:00 PM</p>
+                        <p class="cere-card__date">રવિવાર, ૩૧ જાન્યુઆરી ૨૦૨૭</p>
+                        <p class="cere-card__time">સાંજે ૭:૦૦ વાગ્યે</p>
                         <p class="cere-card__venue">
                             <span class="cere-card__pin" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -610,19 +607,19 @@
                                     <circle cx="12" cy="10" r="2.4"/>
                                 </svg>
                             </span>
-                            Solanki Residence, Jaipur
+                            સોલંકી નિવાસ, જયપુર
                         </p>
                     </div>
-                    <img class="cere-card__art" src="media/ring_ceremony.webp" alt="Ring Ceremony" loading="lazy" decoding="async">
+                    <img class="cere-card__art" src="media/ring_ceremony.webp" alt="સગાઈ સમારોહ" loading="lazy" decoding="async">
                 </article>
 
                 <!-- Card: Mehendi -->
                 <article class="cere-card" data-splash="media/mehendi_splash.webp">
                     <div class="cere-card__body">
-                        <h3 class="cere-card__name">Mehendi</h3>
+                        <h3 class="cere-card__name">મહેંદી રસમ</h3>
                         <img class="cere-card__divider" src="media/divider.webp" alt="" aria-hidden="true">
-                        <p class="cere-card__date">Mon, 1 Feb 2027</p>
-                        <p class="cere-card__time">11:00 AM</p>
+                        <p class="cere-card__date">સોમવાર, ૧ ફેબ્રુઆરી ૨૦૨૭</p>
+                        <p class="cere-card__time">સવારે ૧૧:૦૦ વાગ્યે</p>
                         <p class="cere-card__venue">
                             <span class="cere-card__pin" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -630,19 +627,19 @@
                                     <circle cx="12" cy="10" r="2.4"/>
                                 </svg>
                             </span>
-                            Solanki Residence, Jaipur
+                            સોલંકી નિવાસ, જયપુર
                         </p>
                     </div>
-                    <img class="cere-card__art" src="media/mehendi.webp" alt="Mehendi" loading="lazy" decoding="async">
+                    <img class="cere-card__art" src="media/mehendi.webp" alt="મહેંદી રસમ" loading="lazy" decoding="async">
                 </article>
 
                 <!-- Card: Haldi -->
                 <article class="cere-card" data-splash="media/haldi_splash.webp">
                     <div class="cere-card__body">
-                        <h3 class="cere-card__name">Haldi</h3>
+                        <h3 class="cere-card__name">પીઠી (હલ્દી)</h3>
                         <img class="cere-card__divider" src="media/divider.webp" alt="" aria-hidden="true">
-                        <p class="cere-card__date">Mon, 1 Feb 2027</p>
-                        <p class="cere-card__time">4:00 PM</p>
+                        <p class="cere-card__date">સોમવાર, ૧ ફેબ્રુઆરી ૨૦૨૭</p>
+                        <p class="cere-card__time">બપોરે ૪:૦૦ વાગ્યે</p>
                         <p class="cere-card__venue">
                             <span class="cere-card__pin" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -650,19 +647,19 @@
                                     <circle cx="12" cy="10" r="2.4"/>
                                 </svg>
                             </span>
-                            Solanki Residence, Jaipur
+                            સોલંકી નિવાસ, જયપુર
                         </p>
                     </div>
-                    <img class="cere-card__art" src="media/haldi.webp" alt="Haldi" loading="lazy" decoding="async">
+                    <img class="cere-card__art" src="media/haldi.webp" alt="પીઠી (હલ્દી)" loading="lazy" decoding="async">
                 </article>
 
                 <!-- Card: Sangeet -->
                 <article class="cere-card" data-splash="media/sangeet_splash.webp">
                     <div class="cere-card__body">
-                        <h3 class="cere-card__name">Sangeet</h3>
+                        <h3 class="cere-card__name">સંગીત સંધ્યા</h3>
                         <img class="cere-card__divider" src="media/divider.webp" alt="" aria-hidden="true">
-                        <p class="cere-card__date">Mon, 1 Feb 2027</p>
-                        <p class="cere-card__time">7:30 PM</p>
+                        <p class="cere-card__date">સોમવાર, ૧ ફેબ્રુઆરી ૨૦૨૭</p>
+                        <p class="cere-card__time">સાંજે ૭:૩૦ વાગ્યે</p>
                         <p class="cere-card__venue">
                             <span class="cere-card__pin" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -670,19 +667,19 @@
                                     <circle cx="12" cy="10" r="2.4"/>
                                 </svg>
                             </span>
-                            The Grand Palace, Jaipur
+                            ધ ગ્રાન્ડ પેલેસ, જયપુર
                         </p>
                     </div>
-                    <img class="cere-card__art" src="media/sangeet.webp" alt="Sangeet" loading="lazy" decoding="async">
+                    <img class="cere-card__art" src="media/sangeet.webp" alt="સંગીત સંધ્યા" loading="lazy" decoding="async">
                 </article>
 
                 <!-- Card: Vivaah -->
                 <article class="cere-card" data-splash="media/Varmala_splash.webp">
                     <div class="cere-card__body">
-                        <h3 class="cere-card__name">Vivaah</h3>
+                        <h3 class="cere-card__name">શુભ વિવાહ</h3>
                         <img class="cere-card__divider" src="media/divider.webp" alt="" aria-hidden="true">
-                        <p class="cere-card__date">Tue, 2 Feb 2027</p>
-                        <p class="cere-card__time">8:00 PM</p>
+                        <p class="cere-card__date">મંગળવાર, ૨ ફેબ્રુઆરી ૨૦૨૭</p>
+                        <p class="cere-card__time">રાત્રે ૮:૦૦ વાગ્યે</p>
                         <p class="cere-card__venue">
                             <span class="cere-card__pin" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -690,19 +687,19 @@
                                     <circle cx="12" cy="10" r="2.4"/>
                                 </svg>
                             </span>
-                            The Grand Palace, Jaipur
+                            ધ ગ્રાન્ડ પેલેસ, જયપુર
                         </p>
                     </div>
-                    <img class="cere-card__art" src="media/vivaah.webp" alt="Vivaah" loading="lazy" decoding="async">
+                    <img class="cere-card__art" src="media/vivaah.webp" alt="શુભ વિવાહ" loading="lazy" decoding="async">
                 </article>
 
                 <!-- Card: Reception -->
                 <article class="cere-card" data-splash="media/reception_splash.webp">
                     <div class="cere-card__body">
-                        <h3 class="cere-card__name">Reception</h3>
+                        <h3 class="cere-card__name">સત્કાર સમારોહ</h3>
                         <img class="cere-card__divider" src="media/divider.webp" alt="" aria-hidden="true">
-                        <p class="cere-card__date">Wed, 3 Feb 2027</p>
-                        <p class="cere-card__time">8:00 PM</p>
+                        <p class="cere-card__date">બુધવાર, ૩ ફેબ્રુઆરી ૨૦૨૭</p>
+                        <p class="cere-card__time">રાત્રે ૮:૦૦ વાગ્યે</p>
                         <p class="cere-card__venue">
                             <span class="cere-card__pin" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -710,23 +707,23 @@
                                     <circle cx="12" cy="10" r="2.4"/>
                                 </svg>
                             </span>
-                            Royal Banquet Hall, Jaipur
+                            રોયલ બેન્ક્વેટ હોલ, જયપુર
                         </p>
                     </div>
-                    <img class="cere-card__art" src="media/reception.webp" alt="Reception" loading="lazy" decoding="async">
+                    <img class="cere-card__art" src="media/reception.webp" alt="સત્કાર સમારોહ" loading="lazy" decoding="async">
                 </article>
             </div>
         </div>
 
         <p class="ceremonies__hint">
-            <span class="ceremonies__hint-arrow">←</span> Swipe the card aside <span class="ceremonies__hint-arrow">→</span>
+            <span class="ceremonies__hint-arrow" data-deck-prev role="button" tabindex="0" aria-label="આગળનું કાર્ડ">←</span> કાર્ડ સ્વાઇપ કરો <span class="ceremonies__hint-arrow" data-deck-next role="button" tabindex="0" aria-label="પછીનું કાર્ડ">→</span>
         </p>
     </section>
 
     <!-- The compliments and the note, on the same scrolls as the family cards
          and unrolling the same way - as papercut's reuse its family card. Same
          content and ids pattern as papercut's. -->
-    <section class="royale-scrolls royale-closing" aria-label="Compliments and a note">
+    <section class="royale-scrolls royale-closing" aria-label="દર્શનાભિલાષી અને સંદેશ">
         <article class="royale-scroll" id="ryComplimentCard" data-card="compliments">
             <!-- Behind the sheet and centred on the card: what shows while the
                  scroll is still closed, and covered as it unrolls over it. -->
@@ -736,13 +733,13 @@
                  "scroll cards" in styles.css). -->
             <div class="royale-scroll__window">
                 <div class="royale-scroll__sheet">
-                    <h2 class="royale-scroll__name" id="ryComplimentLead">With Best Compliments From:</h2>
+                    <h2 class="royale-scroll__name" id="ryComplimentLead">દર્શનાભિલાષી:</h2>
 
                     <div class="royale-scroll__lines" id="ryComplimentLines">
-                        <p class="royale-scroll__line">Shri Suresh Solanki &amp; Family (Kaka-Kaki)</p>
-                        <p class="royale-scroll__line">Shri Manoj Solanki &amp; Family (Bada Papa-Badi Mummy)</p>
-                        <p class="royale-scroll__line">Smt. Asha Gupta &amp; Family (Bua)</p>
-                        <p class="royale-scroll__line">Shri Rajendra Mehta &amp; Family (Mama-Mami)</p>
+                        <p class="royale-scroll__line">શ્રી સુરેશ સોલંકી અને પરિવાર (કાકા-કાકી)</p>
+                        <p class="royale-scroll__line">શ્રી મનોજ સોલંકી અને પરિવાર (મોટા પપ્પા-મોટી મમ્મી)</p>
+                        <p class="royale-scroll__line">શ્રીમતી આશા ગુપ્તા અને પરિવાર (ફોઈ)</p>
+                        <p class="royale-scroll__line">શ્રી રાજેન્દ્ર મહેતા અને પરિવાર (મામા-મામી)</p>
                     </div>
 
                     <img class="royale-scroll__divider" src="media/divider.webp" alt="" aria-hidden="true" loading="lazy"
@@ -777,9 +774,9 @@
                  "scroll cards" in styles.css). -->
             <div class="royale-scroll__window">
                 <div class="royale-scroll__sheet">
-                    <h2 class="royale-scroll__name" id="ryNoteLead">A Note From Us</h2>
+                    <h2 class="royale-scroll__name" id="ryNoteLead">અમારો સ્નેહ સંદેશ</h2>
 
-                    <p class="royale-scroll__note" id="ryNoteText" lang="gu" style="font-size:1.08em; line-height:1.7; margin-bottom:0.6em;">આ ખાસ દિવસ આપની સાથે ઉજવવાની અમને ખૂબ ઉત્સુકતા છે।<br>આ જીવનપ્રવાસમાં આપ અમારી સાથે છો, એ જ અમારી સૌથી મોટી ખુશી છે।</p><p class="royale-scroll__note" style="font-size:0.9em; opacity:0.8; margin-top:0.4em;">We can’t wait to celebrate this special day with you. Thank you for being part of our journey.</p>
+                    <p class="royale-scroll__note" id="ryNoteText" lang="gu">આ ખાસ દિવસ આપની સાથે ઉજવવાની અમને ખૂબ ઉત્સુકતા છે.<br>આ જીવનપ્રવાસમાં આપ અમારી સાથે છો, એ જ અમારી સૌથી મોટી ખુશી છે.</p>
 
                     <img class="royale-scroll__divider" src="media/divider.webp" alt="" aria-hidden="true" loading="lazy"
                         decoding="async">
@@ -814,15 +811,15 @@
          ceremonies, so they have nothing of their own to take away.
          Each icon is a span painted maroon through its artwork as a mask (see
          .social__icon), since the artwork itself is drawn in white. -->
-    <section class="royale-social" aria-label="Follow the couple, the venues, and the dates">
+    <section class="royale-social" aria-label="અમારી સાથે જોડાઓ, સ્થળ અને તારીખ">
         <div class="socials">
-            <button class="social" id="ryIgBtn" type="button" aria-label="Instagram">
+            <button class="social" id="ryIgBtn" type="button" aria-label="ઇન્સ્ટાગ્રામ">
                 <span class="social__icon social__icon--instagram" aria-hidden="true"></span>
             </button>
-            <button class="social" id="ryLocBtn" type="button" aria-label="Ceremony locations">
+            <button class="social" id="ryLocBtn" type="button" aria-label="પ્રસંગોના સ્થળ">
                 <span class="social__icon social__icon--location" aria-hidden="true"></span>
             </button>
-            <button class="social" id="ryCalBtn" type="button" aria-label="Add ceremonies to calendar">
+            <button class="social" id="ryCalBtn" type="button" aria-label="કેલેન્ડરમાં ઉમેરો">
                 <span class="social__icon social__icon--calendar" aria-hidden="true"></span>
             </button>
         </div>
@@ -849,8 +846,8 @@
              being shown is ever fetched. -->
         <div class="royale-outro__easel">
             <div class="royale-outro__board">
-                <p class="royale-outro__names">Mr. Solanki and Family</p>
-
+                <p class="royale-outro__names">શ્રી સોલંકી પરિવાર</p>
+                <p class="royale-outro__line">આપની પધરામણી અમારા આંગણાની શોભા વધારશે</p>
             </div>
         </div>
         <!-- The same torn band at the foot as at the head, so the closing
@@ -872,7 +869,7 @@
     <div class="ry-modal" id="ryModal" hidden>
         <div class="ry-modal__overlay" data-ry-close></div>
         <div class="ry-modal__box" role="dialog" aria-modal="true" aria-labelledby="ryModalTitle">
-            <button class="ry-modal__close" type="button" data-ry-close aria-label="Close">&times;</button>
+            <button class="ry-modal__close" type="button" data-ry-close aria-label="બંધ કરો">&times;</button>
             <div class="ry-modal__content" id="ryModalContent"></div>
         </div>
     </div>
@@ -921,7 +918,7 @@
         var after = document.getElementById('ryRevealAfter');
         if (after) {
           after.style.cursor = 'pointer';
-          after.setAttribute('title', 'Add wedding date to your calendar');
+          after.setAttribute('title', 'શુભ વિવાહની તારીખ કેલેન્ડરમાં ઉમેરો');
           after.addEventListener('click', function() {
             var cal = document.getElementById('ryCalBtn');
             if (cal) cal.click();

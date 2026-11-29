@@ -23,10 +23,13 @@
    height alone (--k), so it always fits its door. */
 
 :root {
-  --font-display: "Fraunces", Georgia, serif;
-  --font-names: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-devanagari: "Tiro Devanagari Sanskrit", "Nirmala UI", serif;
+  --font-gujarati: "Noto Serif Gujarati", "Rasa", "Noto Sans Gujarati", serif;
+  --font-display: "Noto Serif Gujarati", "Rasa", "Fraunces", Georgia, serif;
+  --font-names: "Rasa", "Noto Serif Gujarati", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Noto Sans Gujarati", "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-devanagari: "Noto Serif Gujarati", "Tiro Devanagari Sanskrit", "Nirmala UI", serif;
+  --ease-out-royal: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-royal: cubic-bezier(0.77, 0, 0.175, 1);
 
   --royale-maroon: #560f31;
   --royale-maroon-deep: #3e0823;
@@ -167,25 +170,6 @@ body::before {
 }
 
 /* --- hero ------------------------------------------------------------- */
-
-/* Custom large bold fonts for invitation text */
-.royale-card__mantra {
-  font-size: 2rem;
-  font-weight: bold;
-  font-family: var(--font-devanagari);
-}
-.royale-card__guest {
-  font-size: 1.5rem;
-  font-weight: bold;
-}
-.royale-card__note {
-  font-size: 1.25rem;
-}
-.royale-couple__name {
-  font-size: 2.5rem;
-  font-weight: bold;
-}
-
 /* Two scenes of the palace garden at dusk, one per kind of screen:
    - below 700px, media/garden_palace.mp4, moving (720x1280, near the phone's
      own shape), covered and centred, which keeps the pavilion and the water
@@ -4398,13 +4382,565 @@ body::before {
   font-weight: 800;
   color: var(--royale-crimson, #7f1038);
   text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
 
+/* ==========================================================================
+   ROYAL GUJARATI TYPOGRAPHY & ENHANCED ANIMATIONS
+   ========================================================================== */
 
-  margin: 0;
-  font-family: var(--font-names, "Cormorant Garamond", serif);
-  font-style: italic;
-  font-size: clamp(13px, 1.6vw, 15px);
-  color: var(--royale-ink, #8c5a2c);
-  opacity: 0.85;
+/* --- Bold, Harmonious Gujarati Typography --- */
+.royale-card__symbol {
+  width: calc(90 * var(--u));
+  will-change: transform, filter;
+  animation:
+    ry-card-item-in 650ms var(--ease-out-royal) 80ms backwards,
+    ry-symbol-pulse 3.4s ease-in-out 900ms infinite;
+}
+
+.royale-card__mantra {
+  margin-top: calc(6 * var(--u));
+  font-family: var(--font-gujarati);
+  font-size: calc(28 * var(--u));
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  color: var(--royale-crimson);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7),
+    0 2px 12px rgba(254, 182, 105, 0.55);
+  animation: ry-card-item-in 650ms var(--ease-out-royal) 180ms backwards;
+}
+
+.royale-card__guest {
+  max-width: calc(336 * var(--u));
+  margin-top: calc(10 * var(--u));
+  font-family: var(--font-gujarati);
+  font-size: calc(35 * var(--u));
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: 0.015em;
+  color: var(--royale-maroon);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.65),
+    0 2px 14px rgba(254, 182, 105, 0.4);
+  animation: ry-card-item-in 650ms var(--ease-out-royal) 280ms backwards;
+}
+
+.royale-card__note {
+  max-width: calc(324 * var(--u));
+  margin-top: calc(14 * var(--u));
+  font-family: var(--font-gujarati);
+  font-size: calc(21 * var(--u));
+  font-weight: 700;
+  line-height: 1.48;
+  letter-spacing: 0.01em;
+  color: var(--royale-door);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+  animation: ry-card-item-in 650ms var(--ease-out-royal) 380ms backwards;
+}
+
+.royale-card__cue {
+  width: auto;
+  min-width: calc(184 * var(--u));
+  padding-inline: calc(24 * var(--u));
+  margin-top: calc(18 * var(--u));
+  font-family: var(--font-gujarati);
+  font-size: calc(16 * var(--u));
+  font-weight: 700;
+  animation:
+    ry-card-item-in 650ms var(--ease-out-royal) 480ms backwards,
+    ry-cue-bob 2.2s ease-in-out 1150ms infinite;
+}
+
+@media (orientation: landscape) {
+  .royale-card__guest {
+    margin-top: calc(22 * var(--u));
+  }
+
+  .royale-card__note {
+    margin-top: calc(22 * var(--u));
+  }
+}
+
+/* Couple Names on Hero Sky */
+.royale-couple {
+  font-family: var(--font-gujarati);
+}
+
+.royale-couple::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(84vw, 640px);
+  height: 145%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+    rgba(253, 242, 225, 0.65) 0%,
+    rgba(254, 182, 105, 0.25) 45%,
+    transparent 74%);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+}
+
+.is-open .royale-couple::before {
+  animation: ry-halo-pulse 4s ease-in-out 2.1s infinite;
+}
+
+.royale-couple__name {
+  font-family: var(--font-gujarati);
+  font-style: normal;
+  font-weight: 800;
+  font-size: min(15.5cqw, 78px);
+  line-height: 1.2;
   letter-spacing: 0.02em;
+  color: var(--royale-maroon);
+  text-shadow:
+    0 2px 14px rgba(253, 242, 225, 0.95),
+    0 0 28px rgba(254, 182, 105, 0.72),
+    0 4px 12px rgba(62, 8, 35, 0.2);
+}
+
+.royale-couple__amp {
+  font-family: var(--font-names);
+  font-style: italic;
+  font-weight: 700;
+  font-size: min(9.5cqw, 46px);
+  margin-block: -0.2cqw;
+  color: var(--royale-crimson);
+  text-shadow:
+    0 1px 10px rgba(253, 242, 225, 0.9),
+    0 0 18px rgba(254, 182, 105, 0.6);
+}
+
+@media (min-width: 700px) {
+  .royale-couple__name {
+    font-size: clamp(62px, 6.8cqw, 108px);
+  }
+
+  .royale-couple__amp {
+    font-size: clamp(38px, 3.8cqw, 60px);
+  }
+}
+
+.is-open .royale-couple__name {
+  animation: ry-name-in var(--names-dur) cubic-bezier(0.22, 1, 0.36, 1) var(--names-delay) forwards;
+}
+
+.is-open .royale-couple__amp {
+  animation:
+    ry-name-in var(--names-dur) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--names-delay) + var(--names-stagger)) forwards,
+    ry-amp-pulse 3.2s ease-in-out 3.6s infinite;
+}
+
+.is-open .royale-couple__name:last-child {
+  animation: ry-name-in var(--names-dur) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--names-delay) + 2 * var(--names-stagger)) forwards;
+}
+
+/* Scroll cards & Outro Gujarati typography polish */
+.royale-scroll__sheet {
+  font-family: var(--font-gujarati);
+}
+
+.royale-scroll__name {
+  font-weight: 700;
+  line-height: 1.25;
+  text-shadow: 0 2px 10px rgba(30, 2, 14, 0.45);
+}
+
+.royale-scroll__elder,
+.royale-scroll__line,
+.royale-scroll__note {
+  font-weight: 600;
+}
+
+.royale-scroll__rel,
+.royale-scroll__amp {
+  font-weight: 500;
+}
+
+.royale-date__cap,
+.royale-date__cell,
+.royale-date__after,
+.ry-plaque {
+  font-family: var(--font-gujarati);
+}
+
+.royale-date__after {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.ceremonies__title,
+.ceremonies__hint,
+.cere-card__name,
+.cere-card__date,
+.cere-card__time,
+.cere-card__venue,
+.royale-outro__names,
+.royale-outro__line {
+  font-family: var(--font-gujarati);
+  font-style: normal;
+}
+
+.ceremonies__title {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 12px rgba(254, 182, 105, 0.4);
+}
+
+.cere-card__name {
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.cere-card__date {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.cere-card__time {
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.cere-card__venue {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.royale-outro__names {
+  font-weight: 800;
+}
+
+.royale-outro__line {
+  font-weight: 600;
+}
+
+/* --- Gate Sprigs, Elephants & Plaques Animations --- */
+@keyframes ry-card-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ry-symbol-pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 4px rgba(254, 182, 105, 0.25));
+  }
+  50% {
+    transform: scale(1.045);
+    filter: drop-shadow(0 0 14px rgba(254, 182, 105, 0.7));
+  }
+}
+
+@keyframes ry-halo-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+@keyframes ry-amp-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes ry-sprig-sway-left {
+  0% {
+    transform: rotate(-1.5deg) translateY(0);
+  }
+  100% {
+    transform: rotate(2.5deg) translateY(-3px);
+  }
+}
+
+@keyframes ry-sprig-sway-right {
+  0% {
+    transform: scaleX(-1) rotate(-1.5deg) translateY(0);
+  }
+  100% {
+    transform: scaleX(-1) rotate(2.5deg) translateY(-3px);
+  }
+}
+
+@keyframes ry-elephant-float-left {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ry-elephant-float-right {
+  0% {
+    transform: scaleX(-1) translateY(0);
+  }
+  100% {
+    transform: scaleX(-1) translateY(-4px);
+  }
+}
+
+.royale-gate__decor--sprig-left .royale-gate__floral {
+  transform-origin: 20% 10%;
+  animation: ry-sprig-sway-left 4.2s ease-in-out infinite alternate;
+}
+
+.royale-gate__decor--sprig-right .royale-gate__floral {
+  transform-origin: 80% 10%;
+  animation: ry-sprig-sway-right 4.2s ease-in-out infinite alternate;
+}
+
+.royale-gate__decor--elephant-left .royale-gate__elephant {
+  animation: ry-elephant-float-left 4.8s ease-in-out infinite alternate;
+}
+
+.royale-gate__decor--elephant-right .royale-gate__elephant {
+  animation: ry-elephant-float-right 4.8s ease-in-out infinite alternate;
+}
+
+/* Date elephants subtle ceremonial sway */
+.royale-date__elephant--left {
+  animation: ry-elephant-float-left 4.4s ease-in-out infinite alternate;
+}
+
+.royale-date__elephant--right {
+  animation: ry-elephant-float-right 4.4s ease-in-out infinite alternate;
+}
+
+.is-revealed .royale-date__plaque {
+  filter: drop-shadow(0 0.5cqw 1.4cqw rgba(254, 182, 105, 0.5));
+  transition: filter 600ms var(--ease-out-royal);
+}
+
+/* --- Scroll Cards Inner Text Cascade --- */
+.royale-scroll.is-armed .royale-scroll__name,
+.royale-scroll.is-armed .royale-scroll__block,
+.royale-scroll.is-armed .royale-scroll__lines,
+.royale-scroll.is-armed .royale-scroll__note,
+.royale-scroll.is-armed .royale-scroll__divider {
+  opacity: 0;
+  transform: translateY(18px) scale(0.97);
+  transition:
+    opacity 680ms var(--ease-out-royal),
+    transform 680ms var(--ease-out-royal);
+}
+
+.royale-scroll.is-unrolled .royale-scroll__name,
+.royale-scroll.is-unrolled .royale-scroll__block,
+.royale-scroll.is-unrolled .royale-scroll__lines,
+.royale-scroll.is-unrolled .royale-scroll__note,
+.royale-scroll.is-unrolled .royale-scroll__divider {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.royale-scroll.is-unrolled .royale-scroll__name { transition-delay: 420ms; }
+.royale-scroll.is-unrolled .royale-scroll__block:nth-of-type(1) { transition-delay: 580ms; }
+.royale-scroll.is-unrolled .royale-scroll__block:nth-of-type(2) { transition-delay: 760ms; }
+.royale-scroll.is-unrolled .royale-scroll__lines { transition-delay: 580ms; }
+.royale-scroll.is-unrolled .royale-scroll__note { transition-delay: 580ms; }
+.royale-scroll.is-unrolled .royale-scroll__divider { transition-delay: 920ms; }
+
+@keyframes ry-bloom-breathe {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.04) rotate(2deg);
+  }
+}
+
+.royale-scroll.is-armed:not(.is-unrolled) .royale-scroll__bloom {
+  animation: ry-bloom-breathe 5s ease-in-out infinite;
+}
+
+/* --- Ceremony Hint Interactive Arrows & Social Floating --- */
+.ceremonies__hint-arrow[data-deck-prev],
+.ceremonies__hint-arrow[data-deck-next] {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transition: transform 180ms var(--ease-out-royal), background-color 180ms ease;
+}
+
+.ceremonies__hint-arrow[data-deck-next] {
+  animation: hint-bounce-right 1.6s ease-in-out infinite;
+}
+
+@keyframes hint-bounce-right {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+@keyframes ry-social-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.royale-social .social {
+  animation: ry-social-bob 3.4s ease-in-out infinite;
+  transition: filter 220ms ease;
+}
+
+.royale-social .social:nth-child(2) {
+  animation-delay: 0.55s;
+}
+
+.royale-social .social:nth-child(3) {
+  animation-delay: 1.1s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ry-plaque {
+    transition: transform 200ms var(--ease-out-royal), filter 200ms ease;
+  }
+
+  .royale-gate:hover .royale-card__cue,
+  .royale-date__btn:hover {
+    filter: drop-shadow(0 0.8cqw 1.4cqw rgba(254, 182, 105, 0.55));
+  }
+
+  .ceremonies__hint-arrow[data-deck-prev]:hover,
+  .ceremonies__hint-arrow[data-deck-next]:hover {
+    background-color: rgba(127, 16, 56, 0.12);
+    transform: scale(1.15);
+  }
+
+  .royale-social .social:hover {
+    filter: drop-shadow(0 10px 18px rgb(86 15 49 / 0.35));
+  }
+}
+
+/* --- Ambient Floating Petals & Golden Sparkles Overlay --- */
+.ry-ambient-petals {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ry-ambient-item {
+  position: absolute;
+  top: -10vh;
+  will-change: transform, opacity;
+  animation: ry-ambient-fall var(--fall-dur, 9s) linear forwards;
+}
+
+.ry-ambient-item__sway {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: ry-ambient-sway var(--sway-dur, 3.2s) ease-in-out infinite alternate;
+}
+
+.ry-ambient-petal-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(62, 8, 35, 0.2));
+  opacity: 0.88;
+}
+
+.ry-ambient-sparkle {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8dc 15%, #feb669 55%, transparent 75%);
+  box-shadow: 0 0 10px rgba(254, 182, 105, 0.85);
+}
+
+@keyframes ry-ambient-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -4vh, 0);
+  }
+  12% {
+    opacity: 0.92;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 40px), 116vh, 0);
+  }
+}
+
+@keyframes ry-ambient-sway {
+  0% {
+    transform: translateX(calc(-1 * var(--sway-x, 20px))) rotate(0deg);
+  }
+  100% {
+    transform: translateX(var(--sway-x, 20px)) rotate(var(--spin-deg, 160deg));
+  }
+}
+
+/* --- Reduced Motion Compliance --- */
+@media (prefers-reduced-motion: reduce) {
+  .royale-card__symbol,
+  .royale-card__mantra,
+  .royale-card__guest,
+  .royale-card__note,
+  .royale-card__cue,
+  .royale-gate__decor--sprig-left .royale-gate__floral,
+  .royale-gate__decor--sprig-right .royale-gate__floral,
+  .royale-gate__decor--elephant-left .royale-gate__elephant,
+  .royale-gate__decor--elephant-right .royale-gate__elephant,
+  .royale-date__elephant--left,
+  .royale-date__elephant--right,
+  .royale-scroll.is-armed:not(.is-unrolled) .royale-scroll__bloom,
+  .is-open .royale-couple::before,
+  .royale-social .social,
+  .ceremonies__hint-arrow[data-deck-next] {
+    animation: none;
+  }
+
+  .is-open .royale-couple__name,
+  .is-open .royale-couple__name:last-child,
+  .is-open .royale-couple__amp {
+    animation: ry-appear 800ms ease 300ms forwards;
+  }
+
+  .royale-scroll.is-armed .royale-scroll__name,
+  .royale-scroll.is-armed .royale-scroll__block,
+  .royale-scroll.is-armed .royale-scroll__lines,
+  .royale-scroll.is-armed .royale-scroll__note,
+  .royale-scroll.is-armed .royale-scroll__divider {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .ry-ambient-petals {
+    display: none;
+  }
 }

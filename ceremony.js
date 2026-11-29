@@ -2,7 +2,7 @@
 // behind the deck; the next card comes to the front. GSAP animates the fan and
 // settle for smoothness, with a CSS-transition fallback if GSAP is missing.
 (function () {
-  if (window.RoseInvite && RoseInvite.mode === 'edit') return; // edit mode: deck becomes a grid
+  if ((window.Royale && window.Royale.mode === 'edit') || (window.RoseInvite && RoseInvite.mode === 'edit')) return; // edit mode: deck becomes a grid
   const deck = document.getElementById('ceremonyDeck');
   if (!deck) return;
 
@@ -11,6 +11,7 @@
 
   const splash = document.getElementById('deckSplash');
   const G = window.gsap;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Resting pose for each depth (0 = front). Behind cards fan out slightly.
   const SLOTS = [
@@ -64,16 +65,101 @@
 
   layout(false); // initial pose, no animation
 
-  // Send the current front card behind the deck; others shuffle forward.
-  function sendToBack() {
-    const movedIdx = order[0];
-    cards[movedIdx].style.zIndex = '0'; // drop behind immediately
-    order.shift();
-    order.push(movedIdx);
-    layout(true);
+  // Staggered fan-out deal when scrolling into view
+  if (G && !reduced && 'IntersectionObserver' in window) {
+    order.forEach((cardIdx) => {
+      G.set(cards[cardIdx], { x: 0, y: 24, rotation: 0, scale: 0.92 });
+    });
+    const dealObs = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      dealObs.disconnect();
+      order.forEach((cardIdx, pos) => {
+        const v = slotFor(pos);
+        G.to(cards[cardIdx], {
+          x: v.x,
+          y: v.y,
+          rotation: v.r,
+          scale: v.s,
+          duration: 0.78,
+          delay: pos * 0.075,
+          ease: 'back.out(1.4)',
+          overwrite: true,
+        });
+      });
+    }, { threshold: 0.25 });
+    dealObs.observe(deck);
   }
 
-  const THRESHOLD = 110; // px past which a swipe commits
+  // Send the current front card behind the deck; others shuffle forward.
+  function sendToBack(dir) {
+    const movedIdx = order[0];
+    const movedEl = cards[movedIdx];
+    const sign = dir || 1;
+    order.shift();
+    order.push(movedIdx);
+
+    if (G && !reduced) {
+      movedEl.style.zIndex = String(cards.length + 2);
+      G.to(movedEl, {
+        x: sign * 150,
+        y: -18,
+        rotation: sign * 10,
+        scale: 0.94,
+        duration: 0.22,
+        ease: 'power2.out',
+        overwrite: true,
+        onComplete: () => {
+          movedEl.style.zIndex = '0';
+          layout(true);
+        },
+      });
+      order.slice(0, -1).forEach((cardIdx, pos) => {
+        const el = cards[cardIdx];
+        el.style.zIndex = String(cards.length - pos);
+        place(el, slotFor(pos), true);
+      });
+      updateSplash();
+    } else {
+      movedEl.style.zIndex = '0';
+      layout(true);
+    }
+  }
+
+  // Bring the back card to the front.
+  function sendToFront() {
+    const prevIdx = order[order.length - 1];
+    const prevEl = cards[prevIdx];
+    order.pop();
+    order.unshift(prevIdx);
+    prevEl.style.zIndex = String(cards.length + 1);
+
+    if (G && !reduced) {
+      G.fromTo(
+        prevEl,
+        { x: -130, y: -14, rotation: -8, scale: 0.93 },
+        {
+          x: 0,
+          y: 0,
+          rotation: 0,
+          scale: 1,
+          duration: 0.55,
+          ease: 'power3.out',
+          overwrite: true,
+          onComplete: () => layout(true),
+        }
+      );
+      order.slice(1).forEach((cardIdx, idx) => {
+        const el = cards[cardIdx];
+        el.style.zIndex = String(cards.length - (idx + 1));
+        place(el, slotFor(idx + 1), true);
+      });
+      updateSplash();
+    } else {
+      layout(true);
+    }
+  }
+
+  const THRESHOLD = 90; // px past which a swipe commits
 
   let dragging = false;
   let startX = 0;
@@ -111,7 +197,9 @@
     try { frontEl.releasePointerCapture(e.pointerId); } catch (_) { /* ignore */ }
 
     if (Math.abs(dx) > THRESHOLD) {
-      sendToBack();               // tuck behind the deck
+      sendToBack(dx > 0 ? 1 : -1); // tuck behind the deck
+    } else if (Math.abs(dx) < 6) {
+      sendToBack(1);                 // quick tap advances smoothly
     } else {
       place(frontEl, slotFor(0), true); // snap back to front
     }
@@ -119,4 +207,19 @@
 
   deck.addEventListener('pointerup', endDrag);
   deck.addEventListener('pointercancel', endDrag);
+
+  // Interactive hint arrows for cycling forward/backward
+  const bindArrow = (sel, fn) => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    el.addEventListener('click', fn);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fn();
+      }
+    });
+  };
+  bindArrow('[data-deck-prev]', sendToFront);
+  bindArrow('[data-deck-next]', () => sendToBack(1));
 })();

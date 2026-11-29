@@ -206,9 +206,9 @@
     // Into the label, not the button: the button also holds its plaque drawing.
     const btn = $('ryRevealBtn');
     const btnLabel = btn && btn.querySelector('.ry-plaque__label');
-    if (btnLabel) btnLabel.textContent = cfg.revealButton || 'Reveal the Date';
+    if (btnLabel) btnLabel.textContent = cfg.revealButton || 'શુભ તારીખ જુઓ';
     const after = $('ryRevealAfter');
-    if (after) after.textContent = cfg.revealAfter || 'Save the Date';
+    if (after) after.textContent = cfg.revealAfter || 'તારીખ સાચવો';
 
     // The picker stands under the plaques rather than behind a button: a host
     // should see that the date is theirs to set without having to find the
@@ -312,10 +312,10 @@
     // itself, and on a phone the slider took a third of the frame's width.
     const photo = canEditGallery
       ? '<div class="gframe__photo gframe__photo--adjust" data-adjust="' + i + '" ' +
-        'title="' + (img ? 'Tap to change, drag to move, scroll or pinch to zoom' : 'Tap to add a photo') + '">' +
-        imgTag + (img ? '' : '<span class="gframe__placeholder">Tap to add a photo</span>') + '</div>'
+        'title="' + (img ? 'બદલવા માટે ટેપ કરો, ખસેડવા માટે ડ્રેગ કરો, ઝૂમ કરવા માટે સ્ક્રોલ કરો' : 'ફોટો ઉમેરવા માટે ટેપ કરો') + '">' +
+        imgTag + (img ? '' : '<span class="gframe__placeholder">ફોટો ઉમેરવા માટે ટેપ કરો</span>') + '</div>'
       : '<div class="gframe__photo">' + imgTag +
-        (img ? '' : '<span class="gframe__placeholder">Your photo here</span>') + '</div>';
+        (img ? '' : '<span class="gframe__placeholder">તમારો ફોટો અહીં</span>') + '</div>';
     return head +
       '<figure class="gframe__mat">' +
       photo +

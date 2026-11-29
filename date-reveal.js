@@ -13,10 +13,14 @@
   var section = document.getElementById('ryDateReveal');
   if (!section) return;
 
-  var MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN',
-    'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-  var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'];
+  var MONTHS = ['જાન્યુ', 'ફેબ્રુ', 'માર્ચ', 'એપ્રિલ', 'મે', 'જૂન',
+    'જુલાઈ', 'ઓગસ્ટ', 'સપ્ટે', 'ઓક્ટો', 'નવે', 'ડિસે'];
+  var MONTHS_LONG = ['જાન્યુઆરી', 'ફેબ્રુઆરી', 'માર્ચ', 'એપ્રિલ', 'મે', 'જૂન',
+    'જુલાઈ', 'ઓગસ્ટ', 'સપ્ટેમ્બર', 'ઓક્ટોબર', 'નવેમ્બર', 'ડિસેમ્બર'];
+  var GUJ_DIGITS = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
+  function toGujaratiNum(str) {
+    return String(str).replace(/\d/g, function (d) { return GUJ_DIGITS[+d]; });
+  }
 
   var when = resolveDate(section.getAttribute('data-date'));
   var btn = document.getElementById('ryRevealBtn');
@@ -277,7 +281,7 @@
   }
 
   function announce() {
-    if (said) said.textContent = when.day + ' ' + MONTHS_LONG[when.month - 1] + ' ' + when.year;
+    if (said) said.textContent = toGujaratiNum(when.day) + ' ' + MONTHS_LONG[when.month - 1] + ' ' + toGujaratiNum(when.year);
   }
 
   // ---- dial contents --------------------------------------------------------
@@ -286,7 +290,7 @@
     return '<span class="royale-date__cell">' + value + '</span>';
   }
 
-  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function pad(n) { return toGujaratiNum(n < 10 ? '0' + n : String(n)); }
 
   function dayCells() {
     var all = [];
@@ -301,8 +305,12 @@
   /** Years around the real one, so the dial has somewhere to travel. */
   function yearCells() {
     var all = [];
-    for (var y = when.year - 4; y <= when.year + 3; y++) all.push(String(y));
-    return { all: all, index: all.indexOf(String(when.year)) };
+    var idx = 0;
+    for (var y = when.year - 4; y <= when.year + 3; y++) {
+      all.push(toGujaratiNum(y));
+      if (y === when.year) idx = all.length - 1;
+    }
+    return { all: all, index: idx };
   }
 
   // ---- the date -------------------------------------------------------------

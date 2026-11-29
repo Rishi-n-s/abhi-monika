@@ -276,3 +276,96 @@
     observer.observe(card);
   });
 })();
+
+// Royale - celebratory gate-open flower petal shower & ambient floating petals.
+(function () {
+  'use strict';
+
+  if (window.Royale && window.Royale.mode === 'edit') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var PETALS = [
+    'media/rose.webp',
+    'media/peony.webp',
+    'media/lily.webp',
+    'media/zinnia.webp',
+    'media/ranunculus.webp',
+  ];
+
+  // Preload petal images cleanly in the background.
+  PETALS.forEach(function (src) {
+    var img = new Image();
+    img.src = src;
+  });
+
+  var container = null;
+  var timer = null;
+
+  function rand(lo, hi) {
+    return lo + Math.random() * (hi - lo);
+  }
+
+  function spawnItem(isSparkle, fastStart) {
+    if (!container || container.childElementCount >= 28) return;
+
+    var wrap = document.createElement('div');
+    wrap.className = 'ry-ambient-item';
+
+    var sway = document.createElement('span');
+    sway.className = 'ry-ambient-item__sway';
+
+    var size = isSparkle ? rand(7, 13) : rand(18, 30);
+    wrap.style.left = rand(3, 95).toFixed(1) + 'vw';
+    wrap.style.width = size.toFixed(1) + 'px';
+    wrap.style.height = size.toFixed(1) + 'px';
+
+    var fallDur = fastStart ? rand(6.2, 9.2) : rand(8.5, 13);
+    wrap.style.setProperty('--fall-dur', fallDur.toFixed(2) + 's');
+    wrap.style.setProperty('--sway-dur', rand(2.4, 4.2).toFixed(2) + 's');
+    wrap.style.setProperty('--drift-x', rand(-75, 75).toFixed(0) + 'px');
+    wrap.style.setProperty('--sway-x', rand(14, 34).toFixed(0) + 'px');
+    wrap.style.setProperty('--spin-deg', (Math.random() > 0.5 ? 1 : -1) * Math.round(rand(140, 340)) + 'deg');
+
+    if (isSparkle) {
+      var dot = document.createElement('span');
+      dot.className = 'ry-ambient-sparkle';
+      sway.appendChild(dot);
+    } else {
+      var img = document.createElement('img');
+      img.className = 'ry-ambient-petal-img';
+      img.src = PETALS[(Math.random() * PETALS.length) | 0];
+      img.alt = '';
+      sway.appendChild(img);
+    }
+
+    wrap.appendChild(sway);
+    container.appendChild(wrap);
+
+    var remove = function () {
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    };
+    wrap.addEventListener('animationend', remove, { once: true });
+    window.setTimeout(remove, (fallDur + 1) * 1000);
+  }
+
+  document.addEventListener('royale:gate-open', function () {
+    if (container) return;
+    container = document.createElement('div');
+    container.className = 'ry-ambient-petals';
+    container.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(container);
+
+    // Initial celebratory shower as the palace doors swing open.
+    for (var i = 0; i < 14; i++) {
+      window.setTimeout(function () { spawnItem(false, true); }, i * 85);
+    }
+    for (var j = 0; j < 10; j++) {
+      window.setTimeout(function () { spawnItem(true, true); }, j * 110 + 120);
+    }
+
+    timer = window.setInterval(function () {
+      if (document.hidden) return;
+      spawnItem(Math.random() < 0.35, false);
+    }, 1450);
+  });
+})();

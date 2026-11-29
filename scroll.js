@@ -143,8 +143,34 @@
     });
   }
 
-  // The heading over the ceremony cards, which rise on their own.
-  reveal('.ryc-title', { y: 32 });
+  // The pavilion entrance (container opacity only so yPercent drift on the image is untouched).
+  if (has('.royale-pavilion')) {
+    gsap.from('.royale-pavilion', {
+      opacity: 0,
+      duration: 0.95,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: '.royale-pavilion', start: 'top 85%', once: true },
+    });
+  }
+
+  // The ceremonies section: heading, 3D deck stage, and swipe hint.
+  reveal('.ceremonies__title', { trigger: '.scene--ceremonies', start: 'top 82%', y: 36, duration: 0.9 });
+  reveal('.deck-wrap', { trigger: '.scene--ceremonies', start: 'top 76%', y: 48, duration: 1.0 });
+  reveal('.ceremonies__hint', { trigger: '.scene--ceremonies', start: 'top 72%', y: 24, duration: 0.8 });
+
+  // Social icons: staggered entrance, clearing transform so CSS float resumes smoothly.
+  if (has('.royale-social .social')) {
+    gsap.from('.royale-social .social', {
+      opacity: 0,
+      y: 28,
+      scale: 0.92,
+      duration: 0.75,
+      stagger: 0.14,
+      ease: 'power3.out',
+      clearProps: 'transform',
+      scrollTrigger: { trigger: '.royale-social', start: 'top 85%', once: true },
+    });
+  }
 
   // The closing garden: the board on its easel comes up out of it. The
   // picture behind it is left still - it is the section's whole height, so
@@ -152,6 +178,19 @@
   // so is the board itself, which is centred on the easel with a transform
   // of its own (see the crown in styles.css for what that costs).
   reveal('.royale-outro__easel', { trigger: '.royale-outro', start: 'top 70%', y: 50, duration: 1 });
+
+  if (has('.royale-outro__board p')) {
+    gsap.from('.royale-outro__board p', {
+      opacity: 0,
+      y: 16,
+      duration: 0.8,
+      stagger: 0.22,
+      delay: 0.25,
+      ease: 'power3.out',
+      clearProps: 'transform',
+      scrollTrigger: { trigger: '.royale-outro', start: 'top 64%', once: true },
+    });
+  }
 
   // The reply, last on the page.
   reveal('#balcony-rsvp', { start: 'top 88%' });

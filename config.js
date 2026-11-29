@@ -48,7 +48,7 @@
       scripts: {
         devanagari: { label: 'Devanagari (Hindi/Marathi/Sanskrit/Nepali)', text: 'श्री गणेशाय नमः', font: 'Tiro Devanagari Sanskrit' },
         bengali: { label: 'Bengali', text: 'শ্রী গণেশায় নমঃ', font: 'Noto Sans Bengali' },
-        gujarati: { label: 'Gujarati', text: 'શ્રી ગણેશાય નમઃ', font: 'Noto Sans Gujarati' },
+        gujarati: { label: 'Gujarati', text: '॥ શ્રી ગણેશાય નમઃ ॥', font: 'Noto Serif Gujarati' },
         gurmukhi: { label: 'Gurmukhi (Punjabi)', text: 'ਸ਼੍ਰੀ ਗਣੇਸ਼ਾਯ ਨਮਃ', font: 'Noto Sans Gurmukhi' },
         odia: { label: 'Odia', text: 'ଶ୍ରୀ ଗଣେଶାୟ ନମଃ', font: 'Noto Sans Oriya' },
         tamil: { label: 'Tamil', text: 'ஸ்ரீ கணேசாய நமஹ', font: 'Noto Sans Tamil' },
@@ -191,14 +191,14 @@
    * their own three are what load.
    */
   const GALLERY_STARTERS = [
-    { type: 'portrait', image: '', placeholder: true, caption: '#howitstarted', hang: 118 },
-    { type: 'landscape', image: '', placeholder: true, caption: '#adventures', hang: 150 },
-    { type: 'story', text: 'Some stories begin with grand gestures. Ours started with a simple conversation.', hang: 86 },
-    { type: 'portrait', image: '', placeholder: true, caption: '#thelittlethings', hang: 132 },
-    { type: 'landscape', image: '', placeholder: true, caption: '#everyday', hang: 100 },
-    { type: 'story', text: "Friendship grew into something more, and we realized life's best moments were the ones we shared together.", hang: 120 },
-    { type: 'portrait', image: '', placeholder: true, caption: '#foreverbegins', hang: 150 },
-    { type: 'landscape', image: '', placeholder: true, caption: '#usforever', hang: 92 },
+    { type: 'portrait', image: '', placeholder: true, caption: '#પ્રથમ_મુલાકાત', hang: 118 },
+    { type: 'landscape', image: '', placeholder: true, caption: '#મધુર_સફર', hang: 150 },
+    { type: 'story', text: 'કેટલીક વાર્તાઓની શરૂઆત ભવ્ય હોય છે, અમારી શરૂઆત એક મીઠી વાતચીતથી થઈ હતી.', hang: 86 },
+    { type: 'portrait', image: '', placeholder: true, caption: '#નાની_નાની_ખુશીઓ', hang: 132 },
+    { type: 'landscape', image: '', placeholder: true, caption: '#દરેક_પળ_સાથે', hang: 100 },
+    { type: 'story', text: 'મિત્રતા પ્રેમમાં બદલાઈ ગઈ, અને સમજાયું કે જીવનની સૌથી સુંદર પળો એ જ છે જે આપણે સાથે વિતાવીએ છીએ.', hang: 120 },
+    { type: 'portrait', image: '', placeholder: true, caption: '#નવી_શરૂઆત', hang: 150 },
+    { type: 'landscape', image: '', placeholder: true, caption: '#સદાય_સાથે', hang: 92 },
   ];
 
   const DEFAULTS = {
@@ -207,41 +207,41 @@
 
     invocation: { symbol: 'ganesha', religion: 'hindu', script: 'gujarati', custom: '' },
 
-    brideName: 'Monika',
-    groomName: 'Abhay',
+    brideName: 'મોનિકા',
+    groomName: 'અભય',
     // Derived (see syncDerived) - kept flat for the platform's own EventData.
-    title: 'Abhay & Monika',,
-    hostNames: ['Abhay', 'Monica'],
+    title: 'મોનિકા & અભય',
+    hostNames: ['મોનિકા', 'અભય'],
 
     // The gate's card, under the invocation.
     introNote: 'આપને આ શુભ વિવાહ પ્રસંગે સ્નેહ સહ આમંત્રણ છે…',
 
     // The date the three plaques roll to (date-reveal.js).
     eventISO: '2027-02-02',
-    revealButton: 'Reveal the Date',
-    revealAfter: 'Save the Date',
+    revealButton: 'શુભ તારીખ જુઓ',
+    revealAfter: 'તારીખ સાચવો',
 
     // The two family scrolls. The content stays put while a card is switched
     // off, so removing one is reversible.
     groomFamily: {
       enabled: true,
-      name: 'ચી. Abhay Solanki',
-      relLabel: 'Son of',
-      parentA: 'Shri Kantilalbhai Devji Solanki',
-      parentB: 'Smt. Kusumben Kantibhai Solanki',
-      grandLabel: 'Grandson of',
-      grandA: 'Late Shri Devji Solanki',
-      grandB: 'Late Smt. Ratanben Devjibhai Solanki',
+      name: 'ચી. અભય સોલંકી',
+      relLabel: 'સુપુત્ર',
+      parentA: 'શ્રી કાંતિલાલભાઈ દેવજી સોલંકી',
+      parentB: 'શ્રીમતી કુસુમબેન કાંતિભાઈ સોલંકી',
+      grandLabel: 'પૌત્ર',
+      grandA: 'સ્વ. શ્રી દેવજી સોલંકી',
+      grandB: 'સ્વ. શ્રીમતી રતનબેન દેવજીભાઈ સોલંકી',
     },
     brideFamily: {
       enabled: true,
-      name: 'Kum. Monika Vaja',
-      relLabel: 'Daughter of',
-      parentA: 'Shri Natubhai Vaja',
-      parentB: 'Rita Vaja',
-      grandLabel: 'Granddaughter of',
-      grandA: 'Late Shri Hari Prasad Verma',
-      grandB: 'Late Smt. Shanti Devi Verma',
+      name: 'ચી. મોનિકા વાજા',
+      relLabel: 'સુપુત્રી',
+      parentA: 'શ્રી નટુભાઈ વાજા',
+      parentB: 'શ્રીમતી રીટા વાજા',
+      grandLabel: 'પૌત્રી',
+      grandA: 'સ્વ. શ્રી હરિપ્રસાદ વર્મા',
+      grandB: 'સ્વ. શ્રીમતી શાંતિદેવી વર્મા',
     },
 
     // The hanging gallery. `type` picks the frame - a portrait or landscape
@@ -266,34 +266,34 @@
     // template folder; the dates are absolute (the editor re-spaces them when
     // the wedding date moves).
     ceremonies: [
-      { name: 'Ring Ceremony', art: 'media/ring_ceremony.webp', date: addDaysISO(VIVAAH_ISO, -2), time: '19:00', venue: 'Solanki Residence, Jaipur', mapUrl: '', enabled: true },
-      { name: 'Mehendi', art: 'media/mehendi.webp', date: addDaysISO(VIVAAH_ISO, -1), time: '11:00', venue: 'Solanki Residence, Jaipur', mapUrl: '', enabled: true },
-      { name: 'Haldi', art: 'media/haldi.webp', date: addDaysISO(VIVAAH_ISO, -1), time: '16:00', venue: 'Solanki Residence, Jaipur', mapUrl: '', enabled: true },
-      { name: 'Sangeet', art: 'media/sangeet.webp', date: addDaysISO(VIVAAH_ISO, -1), time: '19:30', venue: 'Solanki Residence, Jaipur', mapUrl: '', enabled: true },
-      { name: 'Vivaah', art: 'media/vivaah.webp', date: VIVAAH_ISO, time: '20:00', venue: 'Solanki Residence, Jaipur', mapUrl: '', enabled: true },
-      { name: 'Reception', art: 'media/reception.webp', date: addDaysISO(VIVAAH_ISO, 1), time: '20:00', venue: 'Solanki Residence, Jaipur', mapUrl: '', enabled: true },
+      { name: 'સગાઈ સમારોહ', art: 'media/ring_ceremony.webp', date: addDaysISO(VIVAAH_ISO, -2), time: '19:00', venue: 'સોલંકી નિવાસ, જયપુર', mapUrl: '', enabled: true },
+      { name: 'મહેંદી રસમ', art: 'media/mehendi.webp', date: addDaysISO(VIVAAH_ISO, -1), time: '11:00', venue: 'સોલંકી નિવાસ, જયપુર', mapUrl: '', enabled: true },
+      { name: 'પીઠી (હલ્દી)', art: 'media/haldi.webp', date: addDaysISO(VIVAAH_ISO, -1), time: '16:00', venue: 'સોલંકી નિવાસ, જયપુર', mapUrl: '', enabled: true },
+      { name: 'સંગીત સંધ્યા', art: 'media/sangeet.webp', date: addDaysISO(VIVAAH_ISO, -1), time: '19:30', venue: 'ધ ગ્રાન્ડ પેલેસ, જયપુર', mapUrl: '', enabled: true },
+      { name: 'શુભ વિવાહ', art: 'media/vivaah.webp', date: VIVAAH_ISO, time: '20:00', venue: 'ધ ગ્રાન્ડ પેલેસ, જયપુર', mapUrl: '', enabled: true },
+      { name: 'સત્કાર સમારોહ', art: 'media/reception.webp', date: addDaysISO(VIVAAH_ISO, 1), time: '20:00', venue: 'રોયલ બેન્ક્વેટ હોલ, જયપુર', mapUrl: '', enabled: true },
     ],
 
     compliments: {
       enabled: true,
-      lead: 'With Best Compliments From:',
+      lead: 'દર્શનાભિલાષી:',
       lines: [
-        'Shri Suresh Solanki & Family (Kaka-Kaki)',
-        'Shri Manoj Solanki & Family (Bada Papa-Badi Mummy)',
-        'Smt. Asha Gupta & Family (Bua)',
-        'Shri Rajendra Mehta & Family (Mama-Mami)',
+        'શ્રી સુરેશ સોલંકી અને પરિવાર (કાકા-કાકી)',
+        'શ્રી મનોજ સોલંકી અને પરિવાર (મોટા પપ્પા-મોટી મમ્મી)',
+        'શ્રીમતી આશા ગુપ્તા અને પરિવાર (ફોઈ)',
+        'શ્રી રાજેન્દ્ર મહેતા અને પરિવાર (મામા-મામી)',
       ],
     },
 
     note: {
       enabled: true,
-      lead: 'A Note From Us',
-      text: 'આ ખાસ દિવસ આપની સાથે ઉજવવાની અમને ખૂબ ઉત્સુકતા છે। આ જીવનપ્રવાસમાં આપ અમારી સાથે છો, એ જ અમારી સૌથી મોટી ખુશી છે।',
+      lead: 'અમારો સ્નેહ સંદેશ',
+      text: 'આ ખાસ દિવસ આપની સાથે ઉજવવાની અમને ખૂબ ઉત્સુકતા છે. આ જીવનપ્રવાસમાં આપ અમારી સાથે છો, એ જ અમારી સૌથી મોટી ખુશી છે.',
     },
 
     // The board on the easel that closes the invitation. The guest's name
     // above it is not config - it comes from ?to= per invite.
-    farewell: { line: 'Your Presence Means the World to Us' },
+    farewell: { line: 'આપની પધરામણી અમારા આંગણાની શોભા વધારશે' },
 
     // The media row at the foot: Instagram, ceremony locations, add-to-
     // calendar (social.js). Only Instagram is stored, because it is the only
@@ -397,23 +397,23 @@
   const nl2br = (s) => esc(s).replace(/\n/g, '<br />');
 
   function guestName() {
-    return (params.get('to') || '').trim().slice(0, 80);
+    return (params.get('to') || 'શ્રી સોલંકી પરિવાર').trim().slice(0, 80);
   }
 
-  // '2026-02-08' -> 'Sun, 8 Feb 2026' / '19:30' -> '7:30 PM', for the ceremony
+  // '2026-02-08' -> Gujarati formatted date / '19:30' -> Gujarati formatted time, for the ceremony
   // cards and anything else that prints one of them.
   function fmtDate(iso) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
     if (!m) return '';
     const d = new Date(+m[1], +m[2] - 1, +m[3]);
-    return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    return d.toLocaleDateString('gu-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
 
   function fmtTime(hhmm) {
     const m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || ''));
     if (!m) return '';
     return new Date(2000, 0, 1, +m[1], +m[2])
-      .toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      .toLocaleTimeString('gu-IN', { hour: 'numeric', minute: '2-digit' });
   }
 
   /** An explicit maps link if the host set one, else a search for the venue. */
