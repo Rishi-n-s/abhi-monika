@@ -207,11 +207,11 @@
 
     invocation: { symbol: 'ganesha', religion: 'hindu', script: 'gujarati', custom: '' },
 
-    brideName: 'મોનિકા',
-    groomName: 'અભય',
+    brideName: 'Monika',
+    groomName: 'Abhi',
     // Derived (see syncDerived) - kept flat for the platform's own EventData.
-    title: 'મોનિકા & અભય',
-    hostNames: ['મોનિકા', 'અભય'],
+    title: 'Abhi weds Monika',
+    hostNames: ['Monika', 'Abhi'],
 
     // The gate's card, under the invocation.
     introNote: 'આપને આ શુભ વિવાહ પ્રસંગે સ્નેહ સહ આમંત્રણ છે…',
@@ -344,7 +344,7 @@
     const cfg = window.Royale.config;
     const bride = (cfg.brideName || '').trim();
     const groom = (cfg.groomName || '').trim();
-    cfg.title = [bride, groom].filter(Boolean).join(' & ');
+    cfg.title = [groom, bride].filter(Boolean).join(' weds ');
     cfg.hostNames = [bride, groom].filter(Boolean);
   }
 

@@ -4464,7 +4464,7 @@ body::before {
 
 /* Couple Names on Hero Sky */
 .royale-couple {
-  font-family: var(--font-gujarati);
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
 }
 
 .royale-couple::before {
@@ -4472,7 +4472,7 @@ body::before {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(84vw, 640px);
+  width: min(88vw, 680px);
   height: 145%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
@@ -4490,12 +4490,12 @@ body::before {
 }
 
 .royale-couple__name {
-  font-family: var(--font-gujarati);
-  font-style: normal;
-  font-weight: 800;
-  font-size: min(15.5cqw, 78px);
-  line-height: 1.2;
-  letter-spacing: 0.02em;
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: min(15cqw, 76px);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
   color: var(--royale-maroon);
   text-shadow:
     0 2px 14px rgba(253, 242, 225, 0.95),
@@ -4504,11 +4504,12 @@ body::before {
 }
 
 .royale-couple__amp {
-  font-family: var(--font-names);
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   font-style: italic;
-  font-weight: 700;
-  font-size: min(9.5cqw, 46px);
-  margin-block: -0.2cqw;
+  font-weight: 600;
+  font-size: min(8.2cqw, 40px);
+  margin-block: 0.04em;
+  letter-spacing: 0.04em;
   color: var(--royale-crimson);
   text-shadow:
     0 1px 10px rgba(253, 242, 225, 0.9),
@@ -4517,11 +4518,11 @@ body::before {
 
 @media (min-width: 700px) {
   .royale-couple__name {
-    font-size: clamp(62px, 6.8cqw, 108px);
+    font-size: clamp(56px, 6.2cqw, 102px);
   }
 
   .royale-couple__amp {
-    font-size: clamp(38px, 3.8cqw, 60px);
+    font-size: clamp(30px, 3.2cqw, 52px);
   }
 }
 
