@@ -4464,7 +4464,8 @@ body::before {
 
 /* Couple Names on Hero Sky */
 .royale-couple {
-  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  text-shadow: none;
 }
 
 .royale-couple::before {
@@ -4472,16 +4473,31 @@ body::before {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(88vw, 680px);
-  height: 145%;
+  width: min(88vw, 700px);
+  height: 155%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(ellipse at center,
-    rgba(253, 242, 225, 0.65) 0%,
-    rgba(254, 182, 105, 0.25) 45%,
+    rgba(253, 242, 225, 0.72) 0%,
+    rgba(254, 182, 105, 0.28) 45%,
     transparent 74%);
   pointer-events: none;
   z-index: -1;
+  opacity: 0;
+}
+
+.royale-couple::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  width: min(56cqw, 340px);
+  height: 2px;
+  transform: translateX(-50%) scaleX(0);
+  background: linear-gradient(90deg, transparent, #c58b2a 22%, #7f1038 50%, #c58b2a 78%, transparent);
+  box-shadow: 0 0 12px rgba(254, 182, 105, 0.85);
+  border-radius: 999px;
+  pointer-events: none;
   opacity: 0;
 }
 
@@ -4489,55 +4505,199 @@ body::before {
   animation: ry-halo-pulse 4s ease-in-out 2.1s infinite;
 }
 
+.is-open .royale-couple::after {
+  animation: ry-couple-line-in 1100ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--names-delay) + 2.4 * var(--names-stagger)) forwards;
+}
+
 .royale-couple__name {
-  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
   font-style: italic;
   font-weight: 700;
-  font-size: min(15cqw, 76px);
-  line-height: 1.08;
-  letter-spacing: 0.01em;
+  font-size: min(14.8cqw, 74px);
+  line-height: 1.12;
+  letter-spacing: 0.015em;
+  padding-inline: 0.08em;
   color: var(--royale-maroon);
-  text-shadow:
-    0 2px 14px rgba(253, 242, 225, 0.95),
-    0 0 28px rgba(254, 182, 105, 0.72),
-    0 4px 12px rgba(62, 8, 35, 0.2);
+  background-image: linear-gradient(
+    112deg,
+    #4a021e 0%,
+    #560f31 35%,
+    #b85d19 46%,
+    #f0b857 50%,
+    #b85d19 54%,
+    #560f31 65%,
+    #4a021e 100%
+  );
+  background-size: 240% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter:
+    drop-shadow(0 2px 10px rgba(253, 242, 225, 0.96))
+    drop-shadow(0 0 22px rgba(254, 182, 105, 0.68));
+  will-change: transform, opacity, background-position;
+}
+
+body.is-editing .royale-couple__name {
+  background: none;
+  -webkit-text-fill-color: var(--royale-maroon);
 }
 
 .royale-couple__amp {
-  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  font-style: italic;
-  font-weight: 600;
-  font-size: min(8.2cqw, 40px);
-  margin-block: 0.04em;
-  letter-spacing: 0.04em;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Great Vibes", cursive;
+  font-style: normal;
+  font-weight: 400;
+  font-size: min(11cqw, 52px);
+  line-height: 1.05;
+  margin-block: 0.02em;
+  padding-inline: 0.16em;
+  letter-spacing: 0.03em;
   color: var(--royale-crimson);
   text-shadow:
-    0 1px 10px rgba(253, 242, 225, 0.9),
-    0 0 18px rgba(254, 182, 105, 0.6);
+    0 2px 12px rgba(253, 242, 225, 0.95),
+    0 0 20px rgba(254, 182, 105, 0.78);
+  will-change: transform, opacity;
+}
+
+.royale-couple__amp::before,
+.royale-couple__amp::after {
+  content: "";
+  width: clamp(20px, 5.5cqw, 42px);
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(197, 139, 42, 0.85));
+  border-radius: 999px;
+}
+
+.royale-couple__amp::after {
+  background: linear-gradient(90deg, rgba(197, 139, 42, 0.85), transparent);
+}
+
+@media (orientation: landscape) {
+  .royale-couple__amp::before,
+  .royale-couple__amp::after {
+    display: none;
+  }
 }
 
 @media (min-width: 700px) {
   .royale-couple__name {
-    font-size: clamp(56px, 6.2cqw, 102px);
+    font-size: clamp(54px, 6cqw, 98px);
   }
 
   .royale-couple__amp {
-    font-size: clamp(30px, 3.2cqw, 52px);
+    font-size: clamp(38px, 4.2cqw, 68px);
   }
 }
 
-.is-open .royale-couple__name {
-  animation: ry-name-in var(--names-dur) cubic-bezier(0.22, 1, 0.36, 1) var(--names-delay) forwards;
+.is-open .royale-couple__name:first-child {
+  animation:
+    ry-hero-in-left var(--names-dur) cubic-bezier(0.22, 1, 0.36, 1) var(--names-delay) forwards,
+    ry-gold-sheen 4.6s ease-in-out calc(var(--names-delay) + var(--names-dur)) infinite,
+    ry-hero-float 4.2s ease-in-out calc(var(--names-delay) + var(--names-dur)) infinite;
 }
 
 .is-open .royale-couple__amp {
   animation:
-    ry-name-in var(--names-dur) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--names-delay) + var(--names-stagger)) forwards,
-    ry-amp-pulse 3.2s ease-in-out 3.6s infinite;
+    ry-weds-bloom var(--names-dur) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--names-delay) + var(--names-stagger)) forwards,
+    ry-weds-pulse 3.4s ease-in-out calc(var(--names-delay) + var(--names-dur) + 200ms) infinite;
 }
 
 .is-open .royale-couple__name:last-child {
-  animation: ry-name-in var(--names-dur) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--names-delay) + 2 * var(--names-stagger)) forwards;
+  animation:
+    ry-hero-in-right var(--names-dur) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--names-delay) + 2 * var(--names-stagger)) forwards,
+    ry-gold-sheen 4.6s ease-in-out calc(var(--names-delay) + var(--names-dur) + 550ms) infinite,
+    ry-hero-float 4.2s ease-in-out calc(var(--names-delay) + var(--names-dur) + 550ms) infinite;
+}
+
+@keyframes ry-hero-in-left {
+  0% {
+    opacity: 0;
+    transform: translate3d(-26px, 16px, 0) scale(0.9);
+    filter: blur(8px) drop-shadow(0 0 24px rgba(254, 182, 105, 0.9));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter:
+      drop-shadow(0 2px 10px rgba(253, 242, 225, 0.96))
+      drop-shadow(0 0 22px rgba(254, 182, 105, 0.68));
+  }
+}
+
+@keyframes ry-hero-in-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(26px, 16px, 0) scale(0.9);
+    filter: blur(8px) drop-shadow(0 0 24px rgba(254, 182, 105, 0.9));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter:
+      drop-shadow(0 2px 10px rgba(253, 242, 225, 0.96))
+      drop-shadow(0 0 22px rgba(254, 182, 105, 0.68));
+  }
+}
+
+@keyframes ry-weds-bloom {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.75) rotate(-8deg);
+    filter: blur(6px);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.06) rotate(-1deg);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(-2deg);
+    filter: none;
+  }
+}
+
+@keyframes ry-gold-sheen {
+  0%, 20% {
+    background-position: 100% 50%;
+  }
+  65%, 100% {
+    background-position: -40% 50%;
+  }
+}
+
+@keyframes ry-hero-float {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+@keyframes ry-weds-pulse {
+  0%, 100% {
+    transform: scale(1) rotate(-2deg);
+  }
+  50% {
+    transform: scale(1.08) rotate(0deg);
+  }
+}
+
+@keyframes ry-couple-line-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.15);
+  }
+  100% {
+    opacity: 0.9;
+    transform: translateX(-50%) scaleX(1);
+  }
 }
 
 /* Scroll cards & Outro Gujarati typography polish */
@@ -4920,12 +5080,14 @@ body::before {
   .royale-date__elephant--right,
   .royale-scroll.is-armed:not(.is-unrolled) .royale-scroll__bloom,
   .is-open .royale-couple::before,
+  .is-open .royale-couple::after,
   .royale-social .social,
   .ceremonies__hint-arrow[data-deck-next] {
     animation: none;
   }
 
   .is-open .royale-couple__name,
+  .is-open .royale-couple__name:first-child,
   .is-open .royale-couple__name:last-child,
   .is-open .royale-couple__amp {
     animation: ry-appear 800ms ease 300ms forwards;

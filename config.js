@@ -227,11 +227,11 @@
       enabled: true,
       name: 'ચી. અભય સોલંકી',
       relLabel: 'સુપુત્ર',
-      parentA: 'શ્રી કાંતિલાલભાઈ દેવજી સોલંકી',
+      parentA: 'શ્રી કાંતિભાઈ દેવજી સોલંકી',
       parentB: 'શ્રીમતી કુસુમબેન કાંતિભાઈ સોલંકી',
-      grandLabel: 'પૌત્ર',
-      grandA: 'સ્વ. શ્રી દેવજી સોલંકી',
-      grandB: 'સ્વ. શ્રીમતી રતનબેન દેવજીભાઈ સોલંકી',
+      grandLabel: '',
+      grandA: '',
+      grandB: '',
     },
     brideFamily: {
       enabled: true,
@@ -239,9 +239,9 @@
       relLabel: 'સુપુત્રી',
       parentA: 'શ્રી નટુભાઈ વાજા',
       parentB: 'શ્રીમતી રીટા વાજા',
-      grandLabel: 'પૌત્રી',
-      grandA: 'સ્વ. શ્રી હરિપ્રસાદ વર્મા',
-      grandB: 'સ્વ. શ્રીમતી શાંતિદેવી વર્મા',
+      grandLabel: '',
+      grandA: '',
+      grandB: '',
     },
 
     // The hanging gallery. `type` picks the frame - a portrait or landscape
