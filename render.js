@@ -611,7 +611,7 @@
   // ---- The compliments and the note --------------------------------------
   function renderCompliments() {
     const card = $('ryComplimentCard');
-    if (!applyCardState('compliments', cfg.compliments, card)) return;
+    if (!card || !applyCardState('compliments', cfg.compliments, card)) return;
 
     editable($('ryComplimentLead'), 'compliments.lead', cfg.compliments.lead, { placeholder: 'With Best Compliments From:' });
 
