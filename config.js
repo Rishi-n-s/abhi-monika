@@ -208,10 +208,10 @@
     invocation: { symbol: 'ganesha', religion: 'hindu', script: 'gujarati', custom: '' },
 
     brideName: 'Monika',
-    groomName: 'Abhi',
+    groomName: 'Abhay',
     // Derived (see syncDerived) - kept flat for the platform's own EventData.
-    title: 'Abhi weds Monika',
-    hostNames: ['Monika', 'Abhi'],
+    title: 'Abhay weds Monika',
+    hostNames: ['Monika', 'Abhay'],
 
     // The gate's card, under the invocation.
     introNote: 'આપને આ શુભ વિવાહ પ્રસંગે સ્નેહ સહ આમંત્રણ છે…',
