@@ -4472,9 +4472,9 @@ body::before {
   left: 50%;
   bottom: 0;
   z-index: 1;
-  height: 44%;
+  height: 52%;
   width: auto;
-  max-width: 96cqw;
+  max-width: 92cqw;
   object-fit: contain;
   object-position: bottom center;
   transform: translate3d(-50%, 0, 0);
@@ -4483,8 +4483,8 @@ body::before {
   user-select: none;
   -webkit-user-drag: none;
   filter:
-    drop-shadow(0 -2px 22px rgba(254, 182, 105, 0.45))
-    drop-shadow(0 8px 24px rgba(30, 2, 14, 0.32));
+    drop-shadow(0 -2px 22px rgba(254, 182, 105, 0.42))
+    drop-shadow(0 8px 24px rgba(30, 2, 14, 0.3));
   will-change: transform, opacity;
 }
 
@@ -4494,8 +4494,8 @@ body.is-editing .royale-hero__couple {
 
 @media (min-width: 700px) {
   .royale-hero__couple {
-    height: 46%;
-    max-width: 70cqw;
+    height: 55%;
+    max-width: 65cqw;
   }
 }
 
