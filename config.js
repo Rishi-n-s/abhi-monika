@@ -266,12 +266,12 @@
     // template folder; the dates are absolute (the editor re-spaces them when
     // the wedding date moves).
     ceremonies: [
-      { name: 'સગાઈ સમારોહ', art: 'media/ring_ceremony.webp', date: addDaysISO(VIVAAH_ISO, -2), time: '19:00', venue: 'સોલંકી નિવાસ, જયપુર', mapUrl: '', enabled: true },
-      { name: 'મહેંદી રસમ', art: 'media/mehendi.webp', date: addDaysISO(VIVAAH_ISO, -1), time: '11:00', venue: 'સોલંકી નિવાસ, જયપુર', mapUrl: '', enabled: true },
-      { name: 'પીઠી (હલ્દી)', art: 'media/haldi.webp', date: addDaysISO(VIVAAH_ISO, -1), time: '16:00', venue: 'સોલંકી નિવાસ, જયપુર', mapUrl: '', enabled: true },
-      { name: 'સંગીત સંધ્યા', art: 'media/sangeet.webp', date: addDaysISO(VIVAAH_ISO, -1), time: '19:30', venue: 'ધ ગ્રાન્ડ પેલેસ, જયપુર', mapUrl: '', enabled: true },
-      { name: 'શુભ વિવાહ', art: 'media/vivaah.webp', date: VIVAAH_ISO, time: '20:00', venue: 'ધ ગ્રાન્ડ પેલેસ, જયપુર', mapUrl: '', enabled: true },
-      { name: 'સત્કાર સમારોહ', art: 'media/reception.webp', date: addDaysISO(VIVAAH_ISO, 1), time: '20:00', venue: 'રોયલ બેન્ક્વેટ હોલ, જયપુર', mapUrl: '', enabled: true },
+      { name: 'સૂરીલી સાંજી', art: 'media/mehendi.webp', date: addDaysISO(VIVAAH_ISO, -2), time: '16:00', venue: '', mapUrl: '', enabled: true },
+      { name: 'દાંડિયા રાસ', art: 'media/sangeet.webp', date: addDaysISO(VIVAAH_ISO, -2), time: '20:00', venue: '', mapUrl: '', enabled: true },
+      { name: 'મંડપ મુહૂર્ત', art: 'media/haldi.webp', date: addDaysISO(VIVAAH_ISO, -1), time: '07:30', venue: '', mapUrl: '', enabled: true },
+      { name: 'ભોજન સમારંભ', art: 'media/reception.webp', date: addDaysISO(VIVAAH_ISO, -1), time: '12:00', venue: '', mapUrl: '', enabled: true },
+      { name: 'શુભ જાન પ્રયાણ', art: 'media/ring_ceremony.webp', date: VIVAAH_ISO, time: '03:00', venue: '', mapUrl: '', enabled: true },
+      { name: 'હસ્ત મેળાપ', art: 'media/vivaah.webp', date: VIVAAH_ISO, time: '', venue: '', mapUrl: '', enabled: true },
     ],
 
     compliments: {

@@ -571,132 +571,83 @@
     </svg>
 
     <!-- Ceremonies: a swipeable 3D stack of cards -->
-    <section class="scene scene--ceremonies" aria-label="શુભ પ્રસંગો">
-        <h2 class="ceremonies__title" lang="gu">શુભ પ્રસંગો</h2>
+    <section class="scene scene--ceremonies" aria-label="અમારે આંગણે રૂડા અવસરો">
+        <h2 class="ceremonies__title" lang="gu">॥ અમારે આંગણે રૂડા અવસરો ॥</h2>
 
         <div class="deck-wrap">
             <!-- Splash behind the deck; follows whichever card is in front -->
-            <img class="deck__splash" id="deckSplash" src="media/sangeet_splash.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="deck__splash" id="deckSplash" src="media/mehendi_splash.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
 
             <div class="deck" id="ceremonyDeck">
-                <!-- Card: Ring Ceremony -->
-                <article class="cere-card" data-splash="media/sangeet_splash.webp">
-                    <div class="cere-card__body">
-                        <h3 class="cere-card__name">સગાઈ સમારોહ</h3>
-                        <img class="cere-card__divider" src="media/divider.webp" alt="" aria-hidden="true">
-                        <p class="cere-card__date">રવિવાર, ૩૧ જાન્યુઆરી ૨૦૨૭</p>
-                        <p class="cere-card__time">સાંજે ૭:૦૦ વાગ્યે</p>
-                        <p class="cere-card__venue">
-                            <span class="cere-card__pin" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <path d="M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 7 11 7 11Z"/>
-                                    <circle cx="12" cy="10" r="2.4"/>
-                                </svg>
-                            </span>
-                            સોલંકી નિવાસ, જયપુર
-                        </p>
-                    </div>
-                    <img class="cere-card__art" src="media/ring_ceremony.webp" alt="સગાઈ સમારોહ" loading="lazy" decoding="async">
-                </article>
-
-                <!-- Card: Mehendi -->
+                <!-- Card 1: Surili Sanji -->
                 <article class="cere-card" data-splash="media/mehendi_splash.webp">
                     <div class="cere-card__body">
-                        <h3 class="cere-card__name">મહેંદી રસમ</h3>
+                        <h3 class="cere-card__name">સૂરીલી સાંજી</h3>
                         <img class="cere-card__divider" src="media/divider.webp" alt="" aria-hidden="true">
-                        <p class="cere-card__date">સોમવાર, ૧ ફેબ્રુઆરી ૨૦૨૭</p>
-                        <p class="cere-card__time">સવારે ૧૧:૦૦ વાગ્યે</p>
-                        <p class="cere-card__venue">
-                            <span class="cere-card__pin" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <path d="M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 7 11 7 11Z"/>
-                                    <circle cx="12" cy="10" r="2.4"/>
-                                </svg>
-                            </span>
-                            સોલંકી નિવાસ, જયપુર
-                        </p>
+                        <p class="cere-card__tithi">પોષવદ – ૧૦ ને રવિવાર</p>
+                        <p class="cere-card__date">તા. ૩૧-૦૧-૨૦૨૭</p>
+                        <p class="cere-card__time">ના રોજ બપોરે ૪.૦૦ કલાકે શુભ સમયે</p>
                     </div>
-                    <img class="cere-card__art" src="media/mehendi.webp" alt="મહેંદી રસમ" loading="lazy" decoding="async">
+                    <img class="cere-card__art" src="media/mehendi.webp" alt="સૂરીલી સાંજી" loading="lazy" decoding="async">
                 </article>
 
-                <!-- Card: Haldi -->
-                <article class="cere-card" data-splash="media/haldi_splash.webp">
-                    <div class="cere-card__body">
-                        <h3 class="cere-card__name">પીઠી (હલ્દી)</h3>
-                        <img class="cere-card__divider" src="media/divider.webp" alt="" aria-hidden="true">
-                        <p class="cere-card__date">સોમવાર, ૧ ફેબ્રુઆરી ૨૦૨૭</p>
-                        <p class="cere-card__time">બપોરે ૪:૦૦ વાગ્યે</p>
-                        <p class="cere-card__venue">
-                            <span class="cere-card__pin" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <path d="M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 7 11 7 11Z"/>
-                                    <circle cx="12" cy="10" r="2.4"/>
-                                </svg>
-                            </span>
-                            સોલંકી નિવાસ, જયપુર
-                        </p>
-                    </div>
-                    <img class="cere-card__art" src="media/haldi.webp" alt="પીઠી (હલ્દી)" loading="lazy" decoding="async">
-                </article>
-
-                <!-- Card: Sangeet -->
+                <!-- Card 2: Dandiya Raas -->
                 <article class="cere-card" data-splash="media/sangeet_splash.webp">
                     <div class="cere-card__body">
-                        <h3 class="cere-card__name">સંગીત સંધ્યા</h3>
+                        <h3 class="cere-card__name">દાંડિયા રાસ</h3>
                         <img class="cere-card__divider" src="media/divider.webp" alt="" aria-hidden="true">
-                        <p class="cere-card__date">સોમવાર, ૧ ફેબ્રુઆરી ૨૦૨૭</p>
-                        <p class="cere-card__time">સાંજે ૭:૩૦ વાગ્યે</p>
-                        <p class="cere-card__venue">
-                            <span class="cere-card__pin" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <path d="M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 7 11 7 11Z"/>
-                                    <circle cx="12" cy="10" r="2.4"/>
-                                </svg>
-                            </span>
-                            ધ ગ્રાન્ડ પેલેસ, જયપુર
-                        </p>
+                        <p class="cere-card__tithi">પોષવદ -૧૦ ને રવિવાર</p>
+                        <p class="cere-card__date">તા. ૩૧-૦૧-૨૦૨૭</p>
+                        <p class="cere-card__time">સમય : રાત્રે ૦૮.૦૦ કલાકે</p>
                     </div>
-                    <img class="cere-card__art" src="media/sangeet.webp" alt="સંગીત સંધ્યા" loading="lazy" decoding="async">
+                    <img class="cere-card__art" src="media/sangeet.webp" alt="દાંડિયા રાસ" loading="lazy" decoding="async">
                 </article>
 
-                <!-- Card: Vivaah -->
-                <article class="cere-card" data-splash="media/Varmala_splash.webp">
+                <!-- Card 3: Mandap Muhurat -->
+                <article class="cere-card" data-splash="media/haldi_splash.webp">
                     <div class="cere-card__body">
-                        <h3 class="cere-card__name">શુભ વિવાહ</h3>
+                        <h3 class="cere-card__name">મંડપ મુહૂર્ત</h3>
                         <img class="cere-card__divider" src="media/divider.webp" alt="" aria-hidden="true">
-                        <p class="cere-card__date">મંગળવાર, ૨ ફેબ્રુઆરી ૨૦૨૭</p>
-                        <p class="cere-card__time">રાત્રે ૮:૦૦ વાગ્યે</p>
-                        <p class="cere-card__venue">
-                            <span class="cere-card__pin" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <path d="M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 7 11 7 11Z"/>
-                                    <circle cx="12" cy="10" r="2.4"/>
-                                </svg>
-                            </span>
-                            ધ ગ્રાન્ડ પેલેસ, જયપુર
-                        </p>
+                        <p class="cere-card__tithi">પોષવદ -૧૦ ને સોમવારે</p>
+                        <p class="cere-card__date">તા. ૦૧-૦૨-૨૦૨૭</p>
+                        <p class="cere-card__time">ના રોજ સવારે ૭.૩૦ કલાકે શુભ મુહૂર્ત</p>
                     </div>
-                    <img class="cere-card__art" src="media/vivaah.webp" alt="શુભ વિવાહ" loading="lazy" decoding="async">
+                    <img class="cere-card__art" src="media/haldi.webp" alt="મંડપ મુહૂર્ત" loading="lazy" decoding="async">
                 </article>
 
-                <!-- Card: Reception -->
+                <!-- Card 4: Bhojan Samarambh -->
                 <article class="cere-card" data-splash="media/reception_splash.webp">
                     <div class="cere-card__body">
-                        <h3 class="cere-card__name">સત્કાર સમારોહ</h3>
+                        <h3 class="cere-card__name">ભોજન સમારંભ</h3>
                         <img class="cere-card__divider" src="media/divider.webp" alt="" aria-hidden="true">
-                        <p class="cere-card__date">બુધવાર, ૩ ફેબ્રુઆરી ૨૦૨૭</p>
-                        <p class="cere-card__time">રાત્રે ૮:૦૦ વાગ્યે</p>
-                        <p class="cere-card__venue">
-                            <span class="cere-card__pin" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <path d="M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 7 11 7 11Z"/>
-                                    <circle cx="12" cy="10" r="2.4"/>
-                                </svg>
-                            </span>
-                            રોયલ બેન્ક્વેટ હોલ, જયપુર
-                        </p>
+                        <p class="cere-card__date">તા. ૦૧-૦૨-૨૦૨૭</p>
+                        <p class="cere-card__time">ના રોજ બપોરે ૧૨.૦૦ કલાકે</p>
                     </div>
-                    <img class="cere-card__art" src="media/reception.webp" alt="સત્કાર સમારોહ" loading="lazy" decoding="async">
+                    <img class="cere-card__art" src="media/reception.webp" alt="ભોજન સમારંભ" loading="lazy" decoding="async">
+                </article>
+
+                <!-- Card 5: Shubh Jaan Prayan -->
+                <article class="cere-card" data-splash="media/sangeet_splash.webp">
+                    <div class="cere-card__body">
+                        <h3 class="cere-card__name">શુભ જાન પ્રયાણ</h3>
+                        <img class="cere-card__divider" src="media/divider.webp" alt="" aria-hidden="true">
+                        <p class="cere-card__tithi">પોષવદ-૧૧ ને મંગળવારે</p>
+                        <p class="cere-card__date">તા. ૦૨-૦૨-૨૦૨૭</p>
+                        <p class="cere-card__time">સવારે ૩.૦૦ કલાકે શુભ મુહૂર્ત</p>
+                    </div>
+                    <img class="cere-card__art" src="media/ring_ceremony.webp" alt="શુભ જાન પ્રયાણ" loading="lazy" decoding="async">
+                </article>
+
+                <!-- Card 6: Hast Melap -->
+                <article class="cere-card" data-splash="media/Varmala_splash.webp">
+                    <div class="cere-card__body">
+                        <h3 class="cere-card__name">હસ્ત મેળાપ</h3>
+                        <img class="cere-card__divider" src="media/divider.webp" alt="" aria-hidden="true">
+                        <p class="cere-card__tithi">પોષવદ-૧૧ ને મંગળવારે</p>
+                        <p class="cere-card__date">તા. ૦૨-૦૨-૨૦૨૭</p>
+                        <p class="cere-card__time">સવારે શુભ ચોઘડીએ</p>
+                    </div>
+                    <img class="cere-card__art" src="media/vivaah.webp" alt="હસ્ત મેળાપ" loading="lazy" decoding="async">
                 </article>
             </div>
         </div>

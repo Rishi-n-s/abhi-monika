@@ -4737,6 +4737,7 @@ body.is-editing .royale-couple__name {
 .ceremonies__title,
 .ceremonies__hint,
 .cere-card__name,
+.cere-card__tithi,
 .cere-card__date,
 .cere-card__time,
 .cere-card__venue,
@@ -4747,29 +4748,71 @@ body.is-editing .royale-couple__name {
 }
 
 .ceremonies__title {
+  font-size: clamp(28px, 4.8vw, 48px);
   font-weight: 800;
   letter-spacing: 0.02em;
   text-shadow: 0 2px 12px rgba(254, 182, 105, 0.4);
 }
 
 .cere-card__name {
+  max-width: 62%;
   font-weight: 800;
   line-height: 1.25;
 }
 
-.cere-card__date {
-  font-size: 20px;
+.cere-card__tithi {
+  margin: 0 0 6px;
+  max-width: 58%;
+  font-size: 18px;
   font-weight: 700;
+  line-height: 1.35;
+  color: var(--royale-maroon, #560f31);
+}
+
+.cere-card__date {
+  margin: 0 0 6px;
+  max-width: 58%;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
 }
 
 .cere-card__time {
-  font-size: 16.5px;
-  font-weight: 600;
+  margin: 0;
+  max-width: 58%;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--royale-ink, #8c5a2c);
 }
 
 .cere-card__venue {
   font-size: 15px;
   font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .cere-card__name {
+    max-width: 60%;
+    font-size: 24px;
+  }
+
+  .cere-card__tithi {
+    max-width: 55%;
+    font-size: 15.5px;
+    margin-bottom: 4px;
+  }
+
+  .cere-card__date {
+    max-width: 55%;
+    font-size: 17.5px;
+    margin-bottom: 4px;
+  }
+
+  .cere-card__time {
+    max-width: 55%;
+    font-size: 15px;
+  }
 }
 
 .royale-outro__names {
