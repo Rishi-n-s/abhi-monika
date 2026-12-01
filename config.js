@@ -191,14 +191,15 @@
    * their own three are what load.
    */
   const GALLERY_STARTERS = [
-    { type: 'portrait', image: '', placeholder: true, caption: '#પ્રથમ_મુલાકાત', hang: 118 },
-    { type: 'landscape', image: '', placeholder: true, caption: '#મધુર_સફર', hang: 150 },
+    { type: 'portrait', image: 'media/couple_palace.webp', posX: 50, posY: 32, caption: '#અભય_મોનિકા', hang: 118 },
+    { type: 'landscape', image: 'media/couple_close.webp', posX: 55, posY: 50, caption: '#પ્રથમ_મુલાકાત', hang: 150 },
     { type: 'story', text: 'કેટલીક વાર્તાઓની શરૂઆત ભવ્ય હોય છે, અમારી શરૂઆત એક મીઠી વાતચીતથી થઈ હતી.', hang: 86 },
-    { type: 'portrait', image: '', placeholder: true, caption: '#નાની_નાની_ખુશીઓ', hang: 132 },
-    { type: 'landscape', image: '', placeholder: true, caption: '#દરેક_પળ_સાથે', hang: 100 },
+    { type: 'portrait', image: 'media/monika_arch.webp', posX: 50, posY: 50, caption: '#મધુર_સ્મિત', hang: 132 },
+    { type: 'portrait', image: 'media/abhay_maroon.webp', posX: 53, posY: 35, caption: '#રોયલ_અંદાજ', hang: 100 },
     { type: 'story', text: 'મિત્રતા પ્રેમમાં બદલાઈ ગઈ, અને સમજાયું કે જીવનની સૌથી સુંદર પળો એ જ છે જે આપણે સાથે વિતાવીએ છીએ.', hang: 120 },
-    { type: 'portrait', image: '', placeholder: true, caption: '#નવી_શરૂઆત', hang: 150 },
-    { type: 'landscape', image: '', placeholder: true, caption: '#સદાય_સાથે', hang: 92 },
+    { type: 'portrait', image: 'media/monika_collage.webp', posX: 50, posY: 28, caption: '#નાની_નાની_ખુશીઓ', hang: 146 },
+    { type: 'portrait', image: 'media/abhay_kurta_1.webp', posX: 50, posY: 38, caption: '#નવી_શરૂઆત', hang: 108 },
+    { type: 'portrait', image: 'media/abhay_kurta_2.webp', posX: 48, posY: 35, caption: '#સદાય_સાથે', hang: 92 },
   ];
 
   const DEFAULTS = {

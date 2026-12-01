@@ -4463,9 +4463,67 @@ body::before {
 }
 
 /* Couple Names on Hero Sky */
+.royale-hero__frame::after {
+  z-index: 2;
+}
+
+.royale-hero__couple {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  height: 44%;
+  width: auto;
+  max-width: 96cqw;
+  object-fit: contain;
+  object-position: bottom center;
+  transform: translate3d(-50%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter:
+    drop-shadow(0 -2px 22px rgba(254, 182, 105, 0.45))
+    drop-shadow(0 8px 24px rgba(30, 2, 14, 0.32));
+  will-change: transform, opacity;
+}
+
+body.is-editing .royale-hero__couple {
+  opacity: 1;
+}
+
+@media (min-width: 700px) {
+  .royale-hero__couple {
+    height: 46%;
+    max-width: 70cqw;
+  }
+}
+
+.is-open .royale-hero__couple {
+  animation: ry-hero-cutout-in 1350ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--names-delay) - 120ms) forwards;
+}
+
+@keyframes ry-hero-cutout-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 28px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}
+
 .royale-couple {
+  z-index: 3;
   font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
   text-shadow: none;
+}
+
+@media (orientation: landscape) {
+  .royale-couple {
+    top: 18%;
+  }
 }
 
 .royale-couple::before {
@@ -5132,7 +5190,8 @@ body.is-editing .royale-couple__name {
   .is-open .royale-couple__name,
   .is-open .royale-couple__name:first-child,
   .is-open .royale-couple__name:last-child,
-  .is-open .royale-couple__amp {
+  .is-open .royale-couple__amp,
+  .is-open .royale-hero__couple {
     animation: ry-appear 800ms ease 300ms forwards;
   }
 
